@@ -19,13 +19,13 @@ This repository contains the code for my personal portfolio website. It showcase
 
    ```bash
    git clone https://github.com/phil23-4/phil-portfolio.git
-   cd portfolio-website
+   cd phil-portfolio
    ```
 
 2. **Install Dependencies**:
 
    ```bash
-   npm install
+   npm ci
    ```
 
 3. **Run the Development Server**:
@@ -34,7 +34,7 @@ This repository contains the code for my personal portfolio website. It showcase
    npm run dev
    ```
 
-   Your portfolio website will be available at [http://localhost:3000](http://localhost:3000).
+   Vite will print the local development URL, usually [http://localhost:5173](http://localhost:5173).
 
 ## Project Structure
 
@@ -48,4 +48,4 @@ Feel free to customize this template to make it your own. Add your projects, upd
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+No license file is currently included in this repository.

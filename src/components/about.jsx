@@ -137,15 +137,18 @@ const skills = [
 ];
 export default function About() {
   return (
-    <section id="about">
+    <section id="about" aria-labelledby="about-title">
       <div className="overflow-hidden bg-stone-100 py-24 lg:pt-40">
         <div className="mx-auto max-w-6xl px-10 lg:px-8">
-          <h2 className="text-xl font-bold tracking-wide uppercase leading-10 text-gray-800 sm:text-xl">
+          <p className="text-xl font-bold tracking-wide uppercase leading-10 text-gray-800 sm:text-xl">
             <span className="text-orange-600 "> /</span> About Me
-          </h2>
+          </p>
           <div className="flex flex-col md:flex-row">
             <div className="basis-1/2 md:basis-2/4">
-              <h2 className="text-2xl font-bold tracking-wide leading-10 text-gray-800 sm:text-5xl mt-6">
+              <h2
+                id="about-title"
+                className="text-2xl font-bold tracking-wide leading-10 text-gray-800 sm:text-5xl mt-6"
+              >
                 A bit about myself
               </h2>
               <p className="mt-6 text-base leading-7 text-pretty text-gray-600">
@@ -188,9 +191,9 @@ export default function About() {
 
             <div className="basis-full md:basis-1/2">
               <div className="mx-auto max-w-2xl lg:mx-0">
-                <h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
+                <h3 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
                   Work Experience
-                </h2>
+                </h3>
                 {/* <!-- Timeline --> */}
                 <div className="mt-8">
                   {/* <!-- Item --> */}
@@ -214,9 +217,9 @@ export default function About() {
 
                       {/* <!-- Right Content --> */}
                       <div className="grow pt-0.5 pb-8 w-3/4">
-                        <h3 className="flex gap-x-1.5 font-bold text-gray-800">
+                        <h4 className="flex gap-x-1.5 font-bold text-gray-800">
                           {exp.role} @ {exp.company}
-                        </h3>
+                        </h4>
                         <p className="mt-1 text-gray-600 leading-6 text-pretty">
                           {exp.description}
                         </p>
@@ -242,6 +245,7 @@ export default function About() {
                     className="group flex group-hover:scale-x-105 mt-8 items-center gap-2 text-sm font-medium text-gray-800 hover:text-gray-500"
                     href="/phillip_chapita_cv.pdf"
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
                     View Full Resume
                     <svg
@@ -270,9 +274,9 @@ export default function About() {
           <div className="flex flex-col md:flex-row">
             <div className="basis-full md:basis-1/2">
               <div className="mx-auto max-w-2xl lg:mx-0">
-                <h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
+                <h3 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
                   Education History
-                </h2>
+                </h3>
                 {/* <!-- Timeline --> */}
                 <div className="mt-8">
                   {/* <!-- Item --> */}
@@ -296,12 +300,12 @@ export default function About() {
 
                       {/* <!-- Right Content --> */}
                       <div className="grow pt-0.5 pb-8">
-                        <h3 className="flex gap-x-1.5 font-bold text-gray-800">
+                        <h4 className="flex gap-x-1.5 font-bold text-gray-800">
                           {edu.name}
-                        </h3>
-                        <h2 className="flex gap-x-1.5 text-sm text-gray-800">
+                        </h4>
+                        <p className="flex gap-x-1.5 text-sm text-gray-800">
                           {edu.school}
-                        </h2>
+                        </p>
                       </div>
                       {/* <!-- End Right Content --> */}
                     </div>
@@ -310,6 +314,7 @@ export default function About() {
                     className="group flex group-hover:scale-x-105 mt-8 items-center gap-2 text-sm font-medium text-gray-800 hover:text-gray-500"
                     href="/phillip_chapita_cv.pdf"
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
                     View Full Resume
                     <svg
@@ -347,9 +352,9 @@ export default function About() {
           </div>
 
           <>
-            <h2 className="mt-16 text-2xl py-12 font-bold tracking-tight text-gray-900">
+            <h3 className="mt-16 text-2xl py-12 font-bold tracking-tight text-gray-900">
               Technical Skills
-            </h2>
+            </h3>
 
             <div className="grid grid-cols-3 md:grid-cols-6 gap-4">
               {skills.map((skill) => (
@@ -365,9 +370,9 @@ export default function About() {
                   </div>
 
                   <div className="mt-3">
-                    <h3 className="text-sm sm:text-lg font-semibold text-gray-800">
+                    <h4 className="text-sm sm:text-lg font-semibold text-gray-800">
                       {skill.name}
-                    </h3>
+                    </h4>
                   </div>
                 </div>
               ))}

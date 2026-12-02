@@ -1,13 +1,16 @@
 import person from "../assets/images/stand.svg";
 export default function Contact() {
   return (
-    <section id="contact">
+    <section id="contact" aria-labelledby="contact-title">
       <div className="overflow-hidden bg-stone-100 py-24">
         <div className="mx-auto max-w-6xl px-10 lg:px-8">
-          <h2 className="text-xl font-bold tracking-wide uppercase leading-10 text-gray-800 sm:text-xl">
+          <p className="text-xl font-bold tracking-wide uppercase leading-10 text-gray-800 sm:text-xl">
             <span className="text-orange-600 "> /</span> Contact Me
-          </h2>
-          <h2 className="text-2xl font-bold tracking-wide leading-10 text-gray-800 sm:text-5xl mt-6">
+          </p>
+          <h2
+            id="contact-title"
+            className="text-2xl font-bold tracking-wide leading-10 text-gray-800 sm:text-5xl mt-6"
+          >
             Get in touch
           </h2>
 
@@ -100,7 +103,7 @@ export default function Contact() {
                 <img
                   className="group-hover:scale-105 scale-x-[-1] transition-transform duration-500 ease-in-out object-cover rounded-2xl"
                   src={person}
-                  alt="Image Description"
+                  alt=""
                   loading="lazy"
                 />
               </div>

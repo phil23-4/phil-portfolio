@@ -1,5 +1,4 @@
 import amasunday from "../assets/images/amasunday.webp";
-import vision2030 from "../assets/images/vision.webp";
 
 const projects = [
   {
@@ -14,14 +13,17 @@ const projects = [
 ];
 export default function Projects() {
   return (
-    <section id="projects">
+    <section id="projects" aria-labelledby="projects-title">
       <div className="overflow-hidden bg-stone-50 py-24">
         <div className="mx-auto max-w-6xl px-10 lg:px-8">
           <div className="mx-auto max-w-2xl lg:mx-0 lg:pt-20">
-            <h2 className="text-xl font-bold tracking-wide leading-10 text-gray-800 sm:text-xl">
+            <p className="text-xl font-bold tracking-wide leading-10 text-gray-800 sm:text-xl">
               <span className="text-orange-600"> /</span> MY PROJECTS
-            </h2>
-            <h2 className="text-2xl font-bold tracking-wide leading-10 text-gray-800 sm:text-5xl mt-6">
+            </p>
+            <h2
+              id="projects-title"
+              className="text-2xl font-bold tracking-wide leading-10 text-gray-800 sm:text-5xl mt-6"
+            >
               What I&apos;ve built.
             </h2>
           </div>
@@ -39,18 +41,18 @@ export default function Projects() {
               <span className="absolute top-0 end-0 rounded-se-xl rounded-es-xl text-xs font-medium bg-gray-800 text-white py-1.5 px-3 ">
                 Featured Project
               </span>
-              <div className="absolute bottom-0 start-0 end-0 max-w-xs md:max-w-lg text-center mx-auto p-6 md:start-auto md:text-start md:mx-0">
+              <div className="relative z-10 mx-auto mt-28 max-w-xs p-6 text-center md:absolute md:bottom-0 md:start-0 md:end-0 md:mt-0 md:max-w-lg md:mx-0 md:text-start">
                 {/* <!-- Card --> */}
                 <div className="px-5 py-4 inline-block bg-white rounded-lg md:p-7">
                   <div className="md:block">
                     <h3 className="text-base font-bold text-gray-800">
                       {project.name}
                     </h3>
-                    <p className="mt-2 text-gray-800 hidden md:block">
+                    <p className="mt-2 text-gray-800">
                       {project.description}
                     </p>
                   </div>
-                  <div className="mt-6 hidden md:block flex-wrap gap-2">
+                  <div className="mt-4 flex flex-wrap gap-2">
                     {project.tools.map((tool) => (
                       <span
                         key={tool}
@@ -66,6 +68,7 @@ export default function Projects() {
                       className="group flex group-hover:scale-x-105 mt-8 items-center gap-2 text-sm font-medium text-gray-800 hover:text-gray-500"
                       href={project.link}
                       target="_blank"
+                      rel="noopener noreferrer"
                     >
                       Visit website
                       <svg

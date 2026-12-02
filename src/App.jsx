@@ -7,16 +7,17 @@ import Projects from "./components/projects";
 import Contact from "./components/contact";
 import About from "./components/about";
 import Footer from "./components/nav/footer";
-// import UnderConstruction from "./components/under-construction";
+
 function App() {
   return (
     <>
-      {/* <UnderConstruction /> */}
       <Header />
-      <Hero />
-      <About />
-      <Projects />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Projects />
+        <Contact />
+      </main>
       <Footer />
       <SpeedInsights />
       <Analytics />
