@@ -10,12 +10,12 @@ import Footer from "./components/nav/footer";
 function App() {
   return (
     <>
-      <Header />
+      {/* <Header /> */}
       <Hero />
-      <About />
+      {/* <About />
       <Projects />
       <Contact />
-      <Footer />
+      <Footer /> */}
       <SpeedInsights />
       <Analytics />
     </>
