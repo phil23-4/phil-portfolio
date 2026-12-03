@@ -38,5 +38,15 @@ describe("Hero", () => {
         name: "Illustration of Phillip Chapita sitting",
       })
     ).toHaveAttribute("width", "250");
+    expect(
+      screen.getByRole("img", {
+        name: "Illustration of Phillip Chapita sitting",
+      })
+    ).toHaveAttribute("loading", "eager");
+    expect(
+      screen.getByRole("img", {
+        name: "Illustration of Phillip Chapita sitting",
+      })
+    ).toHaveAttribute("fetchpriority", "high");
   });
 });

@@ -70,6 +70,9 @@ export default function Hero() {
                 width="250"
                 height="335"
                 loading="eager"
+                // React 18 passes lowercase HTML attributes through to the DOM.
+                // eslint-disable-next-line react/no-unknown-property
+                fetchpriority="high"
                 decoding="async"
                 className="relative mx-auto h-auto max-h-[520px] w-full max-w-[390px] scale-x-[-1] object-contain drop-shadow-[0_18px_20px_rgba(15,23,42,0.12)]"
               />
