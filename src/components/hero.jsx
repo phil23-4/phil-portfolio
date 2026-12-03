@@ -58,7 +58,7 @@ export default function Hero() {
               </h1>
               <p className="mt-4 lg:text-lg font-bold tracking-[-0.04em] text-gray-800 sm:text-xl sm:leading-[3.5rem]">
                 {" "}
-                Software Developer | Data Scientist
+                Software Developer & Data Scientist
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {techStack.map((item) => (
@@ -71,38 +71,35 @@ export default function Hero() {
                 ))}
               </div>
               <p className="mt-6 text-base text-balance leading-7 text-slate-600">
-                {/* Junior software developer with a focus on building engaging & accessible digital experiences */}
-                I specialize in creating dynamic websites and analyzing complex
-                data sets, bringing over 3 years of expertise to every project.
+                I build full-stack web applications and develop predictive models. By combining a Computer Science foundation with an Applied Statistics background, I bridge the gap between engineering functional software and extracting actionable business data.
               </p>
               <div className="mt-8 flex gap-4">
                 <a
                   className="inline-flex justify-center rounded-lg text-sm font-semibold py-3 px-4 bg-slate-900 text-white hover:bg-slate-700"
-                  href="#contact"
+                  href="#projects"
                 >
                   <span>
-                    Contact Me{" "}
+                    View Projects{" "}
                     <span
                       aria-hidden="true"
                       className="text-slate-400 sm:inline"
                     >
-                      →
+                  
                     </span>
                   </span>
                 </a>
                 <a
                   className="inline-flex justify-center rounded-lg text-sm font-semibold py-3 px-4 bg-white/0 text-slate-900 ring-1 ring-slate-900/10 hover:bg-white/25 hover:ring-slate-900/15 "
-                  href="/phillip_chapita_cv.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#contact"
+        
                 >
                   <span>
-                    Download CV{" "}
+                    Contact Me{" "}
                     <span
                       aria-hidden="true"
                       className="text-black/25 sm:inline"
                     >
-                      →
+            
                     </span>
                   </span>
                 </a>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render } from "@testing-library/react";
+import { render, within } from "@testing-library/react";
 import About from "./about";
 
 describe("About", () => {
@@ -14,5 +14,27 @@ describe("About", () => {
       expect(Number(image.getAttribute("width"))).toBeGreaterThan(0);
       expect(Number(image.getAttribute("height"))).toBeGreaterThan(0);
     }
+  });
+
+  it("shows each work experience as achievement bullet points", () => {
+    const { container } = render(<About />);
+
+    const experienceHeading = [...container.querySelectorAll("h3")].find(
+      (heading) => heading.textContent === "Work Experience"
+    );
+    const experience = experienceHeading.parentElement;
+    const lists = within(experience).getAllByRole("list");
+
+    expect(lists).toHaveLength(3);
+    expect(within(lists[0]).getAllByRole("listitem")).toHaveLength(3);
+    expect(
+      within(lists[0]).getByText(/Improved page load times by 20%/)
+    ).toBeInTheDocument();
+    expect(
+      within(lists[1]).getByText(/Delivered 4 client projects on time/)
+    ).toBeInTheDocument();
+    expect(
+      within(lists[2]).getByText(/Improved inventory management by 15%/)
+    ).toBeInTheDocument();
   });
 });

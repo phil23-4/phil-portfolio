@@ -21,8 +21,11 @@ const experience = [
     date: "July 2024 - Present",
     role: "Software Developer (Remote Freelancer)",
     company: "CETNOPH Enterprises",
-    description:
-      "Prototype, build, style, and ship high·quality websites, design systems, mobile apps, and cross platform digital experiences for a diverse array of clients using technologies such as JavaScript, React, CSS, Figma, and more",
+    achievements: [
+      "Engineered and shipped high-quality cross-platform digital experiences and design systems for diverse clients using React, JavaScript, and CSS.",
+      "Collaborated with design teams using Figma to translate wireframes into responsive, user-centric web applications.",
+      "Improved page load times by 20% across client sites by optimizing React components.",
+    ],
     tools: [
       {
         id: 0,
@@ -50,8 +53,11 @@ const experience = [
     date: "Jan - June 2024",
     role: "Web Developer",
     company: "Freelancer",
-    description:
-      "Developed, maintained, and shipped production code for client websites using HTML, CSS, and React. Performed quality assurance tests on various sites to ensure cross browser compatibility and mobile responsiveness.",
+    achievements: [
+      "Developed and deployed production-ready code for client websites using HTML, CSS, and React.",
+      "Conducted rigorous quality assurance and cross-browser testing to ensure mobile responsiveness and bug-free deployment.",
+      "Delivered 4 client projects on time, maintaining a 100% client satisfaction rate.",
+    ],
     tools: [
       {
         id: 0,
@@ -74,8 +80,11 @@ const experience = [
     date: "2021 - 2023",
     role: "Data Analyst",
     company: "Talk City (PVT) Ltd",
-    description:
-      (<>Conducted comprehensive data analysis on sales data to uncover trends, patterns, and insights. Built predictive models using Python and applied regression analysis to forecast sales demand, resulting in a <strong className="font-bold text-gray-800">15%</strong> improvement in inventory management.</>),
+    achievements: [
+      "Analyzed historical sales data to uncover consumer trends and purchasing patterns.",
+      "Built predictive models in Python and applied regression analysis to forecast future sales demand.",
+      "Improved inventory management by 15%, reducing stock shortages and optimizing supply chain planning.",
+    ],
     tools: [
       {
         id: 0,
@@ -152,18 +161,13 @@ export default function About() {
                 A bit about myself
               </h2>
               <p className="mt-6 text-base leading-7 text-pretty text-gray-600">
-                👋 Hello! I&apos;m Phillip Francis Chapita, a passionate
-                software developer from Zimbabwe with a knack for turning ideas
-                into elegant code. My journey began with a Bachelor&apos;s
-                degree in Computer Science, where I honed my programming skills
-                and discovered my love for solving complex problems.
+                I am a developer from Zimbabwe with a dual focus: building scalable software and analyzing complex data.
               </p>
-              <p className="mt-6 text-base leading-7 text-gray-600">
-                📊 But that&apos;s not all—I also hold a Master&apos;s degree in
-                Applied Statistics. Why? Because I believe that data holds the
-                key to unlocking meaningful insights. Whether it&apos;s
-                analyzing user behavior, optimizing algorithms, or predicting
-                trends, I thrive on the intersection of code and data.
+              <p className="mt-4 text-base leading-7 text-gray-600">
+                My journey began with a Bachelor’s degree in Computer Science, where I developed a strong foundation in software architecture and problem-solving. I later pursued a Master’s degree in Applied Statistics because I wanted to understand the data driving user behavior and business decisions.
+              </p>
+              <p className="mt-4 text-base leading-7 text-gray-600">
+                Today, I work at the intersection of code and data. Whether I am engineering a responsive front-end interface, backend services, or building regression models to forecast sales trends, my goal is to deliver software that is both functional and data-driven.
               </p>
             </div>
             <div className="basis-1/2 md:basis-1/3">
@@ -226,9 +230,11 @@ export default function About() {
                         <h4 className="flex gap-x-1.5 font-bold text-gray-800">
                           {exp.role} @ {exp.company}
                         </h4>
-                        <p className="mt-1 text-gray-600 leading-6 text-pretty">
-                          {exp.description}
-                        </p>
+                        <ul className="mt-2 list-disc space-y-2 ps-5 text-gray-600 leading-6 text-pretty">
+                          {exp.achievements.map((achievement) => (
+                            <li key={achievement}>{achievement}</li>
+                          ))}
+                        </ul>
 
                         {exp.tools.map((tool) => (
                           <div
