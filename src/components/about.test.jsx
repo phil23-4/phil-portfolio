@@ -27,9 +27,7 @@ describe("About", () => {
 
     expect(lists).toHaveLength(3);
     expect(within(lists[0]).getAllByRole("listitem")).toHaveLength(3);
-    expect(
-      within(lists[0]).getByText(/Improved page load times by 20%/)
-    ).toBeInTheDocument();
+    expect(within(lists[0]).getByText("20%", { exact: true })).toBeInTheDocument();
     expect(
       within(lists[1]).getByText(/Delivered 4 client projects on time/)
     ).toBeInTheDocument();

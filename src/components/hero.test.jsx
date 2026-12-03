@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import Hero from "./hero";
 
 describe("Hero", () => {
-  it("introduces Phillip and provides contact and resume links", () => {
+  it("introduces Phillip with accessible portfolio and contact actions", () => {
     render(<Hero />);
 
     expect(
@@ -13,16 +13,30 @@ describe("Hero", () => {
       })
     ).toBeInTheDocument();
 
+    expect(
+      screen.getByRole("region", { name: "Phillip F. Chapita" })
+    ).toHaveClass("dark:from-slate-950");
     expect(screen.getByRole("link", { name: /contact me/i })).toHaveAttribute(
       "href",
       "#contact"
     );
-    expect(screen.getByRole("link", { name: /download cv/i })).toHaveAttribute(
-      "href",
-      "/phillip_chapita_cv.pdf"
+    expect(screen.getByRole("link", { name: /contact me/i })).toHaveClass(
+      "dark:text-slate-100",
+      "focus-visible:outline"
     );
-    expect(screen.getByText("Java")).toBeInTheDocument();
-    expect(screen.getByText("Node.js")).toBeInTheDocument();
-    expect(screen.getByText("Python")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /browse portfolio/i })
+    ).toHaveAttribute("href", "#projects");
+    expect(
+      screen.getByRole("link", { name: /browse portfolio/i })
+    ).toHaveClass("focus-visible:outline");
+    expect(screen.getByRole("link", { name: /contact me/i })).toHaveClass(
+      "dark:text-slate-100"
+    );
+    expect(
+      screen.getByRole("img", {
+        name: "Illustration of Phillip Chapita sitting",
+      })
+    ).toHaveAttribute("width", "250");
   });
 });

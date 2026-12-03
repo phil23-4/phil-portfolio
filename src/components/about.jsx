@@ -1,15 +1,12 @@
 // src/components/About.js
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faJava,
   faCss3Alt,
-  faNodeJs,
   faPython,
   faFigma,
   faReact,
-  faHtml5,
   faJs,
-  faCss3,
+  faHtml5,
   faMicrosoft,
 } from "@fortawesome/free-brands-svg-icons";
 import work from "../assets/images/work.svg";
@@ -124,38 +121,6 @@ const education = [
     name: "BSc. Computer Science and Technology",
     date: "2014 - 2018",
     school: "Zhejiang University of Science and Technology (Hangzhou, China)",
-  },
-];
-const skills = [
-  {
-    id: "0",
-    name: "HTML",
-    icon: faHtml5,
-  },
-  {
-    id: "1",
-    name: "CSS",
-    icon: faCss3,
-  },
-  {
-    id: "2",
-    name: "Java",
-    icon: faJava,
-  },
-  {
-    id: "3",
-    name: "Python",
-    icon: faPython,
-  },
-  {
-    id: "4",
-    name: "Javascript",
-    icon: faJs,
-  },
-  {
-    id: "5",
-    name: "Node.js",
-    icon: faNodeJs,
   },
 ];
 export default function About() {
@@ -398,33 +363,6 @@ export default function About() {
             </div>
           </div>
 
-          <>
-            <h3 className="mt-16 text-2xl py-12 font-bold tracking-tight text-gray-900">
-              Technical Skills
-            </h3>
-
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-4">
-              {skills.map((skill) => (
-                <div
-                  key={skill.id}
-                  className="group flex flex-col justify-center rounded-lg border p-4 text-center transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none md:p-5"
-                >
-                  <div className="mx-auto flex size-12 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-violet-600 transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none">
-                    <FontAwesomeIcon
-                      icon={skill.icon}
-                      className="flex-shrink-0 size-7 text-white"
-                    />
-                  </div>
-
-                  <div className="mt-3">
-                    <h4 className="text-sm sm:text-lg font-semibold text-gray-800">
-                      {skill.name}
-                    </h4>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </>
         </div>
       </div>
     </div>
