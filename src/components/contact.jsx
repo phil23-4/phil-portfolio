@@ -1,10 +1,22 @@
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "@formspree/react";
 
 const formId = import.meta.env.VITE_FORMSPREE_FORM_ID || "xrpkzgnp";
 
 export default function Contact() {
   const [state, handleSubmit] = useForm(formId);
+  const formRef = useRef(null);
+  const [showSuccess, setShowSuccess] = useState(false);
   const formErrors = state.errors?.getFormErrors() ?? [];
+
+  useEffect(() => {
+    if (!state.succeeded) {
+      return;
+    }
+
+    formRef.current?.reset();
+    setShowSuccess(true);
+  }, [state.succeeded]);
 
   return (
     <div aria-labelledby="contact-title">
@@ -106,7 +118,12 @@ export default function Contact() {
               <form
                 className="order-1 mt-5 space-y-5 rounded-2xl border border-emerald-950/10 bg-white p-5 shadow-sm transition-colors sm:mt-8 sm:p-7 md:p-8 lg:order-2 dark:border-slate-700 dark:bg-slate-800"
                 aria-label="Contact form"
-                onSubmit={handleSubmit}
+                id="contactForm"
+                ref={formRef}
+                onSubmit={(event) => {
+                  setShowSuccess(false);
+                  handleSubmit(event);
+                }}
               >
                 <div className="mb-1 border-b border-gray-200 pb-4 dark:border-slate-700">
                   <h3 className="text-xl font-bold tracking-tight text-gray-800 sm:text-2xl">
@@ -174,14 +191,6 @@ export default function Contact() {
                 >
                   {state.submitting ? "Sending..." : "Send message"}
                 </button>
-                {state.succeeded && (
-                  <p
-                    className="text-sm font-medium text-emerald-700 dark:text-emerald-300"
-                    role="status"
-                  >
-                    Thanks for your message. I’ll get back to you soon.
-                  </p>
-                )}
                 {formErrors.length > 0 && (
                   <p
                     className="text-sm font-medium text-red-700 dark:text-red-300"
@@ -195,6 +204,39 @@ export default function Contact() {
           </div>
         </div>
       </div>
+      {showSuccess && (
+        <div
+          className="fixed bottom-5 right-5 z-50 flex max-w-[calc(100vw-2.5rem)] items-start gap-4 rounded-2xl border border-emerald-700/20 bg-white p-4 text-slate-800 shadow-xl dark:border-emerald-300/20 dark:bg-slate-800 dark:text-slate-100 sm:bottom-8 sm:right-8 sm:max-w-sm"
+          role="status"
+          aria-live="polite"
+        >
+          <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-300/15 dark:text-emerald-300" aria-hidden="true">
+            ✓
+          </span>
+          <p className="grow text-sm font-medium leading-6">
+            Thanks for your message. I&apos;ll get back to you soon.
+          </p>
+          <button
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-stone-100 hover:text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:outline-emerald-300"
+            type="button"
+            aria-label="Dismiss success message"
+            onClick={() => setShowSuccess(false)}
+          >
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path d="m18 6-12 12M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      )}
     </div>
   );
 }

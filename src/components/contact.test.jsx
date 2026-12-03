@@ -28,9 +28,7 @@ describe("Contact form", () => {
     expect(
       screen.getByText(/If you have an inquiry regarding a web development project/)
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Suite 108 Equity House, Cnr Jason Moyo and Rezende/)
-    ).toBeInTheDocument();
+    expect(screen.getByText("Shanghai, China")).toBeInTheDocument();
     expect(
       screen.getByText(/open to full-time software engineering and data science/)
     ).toBeInTheDocument();
@@ -60,10 +58,10 @@ describe("Contact form", () => {
   it("submits contact details and confirms successful delivery", async () => {
     formspree.state = {
       submitting: false,
-      succeeded: true,
+      succeeded: false,
       errors: null,
     };
-    render(<Contact />);
+    const { rerender } = render(<Contact />);
 
     fireEvent.change(screen.getByLabelText("Name"), {
       target: { value: "Alex Example" },
@@ -76,9 +74,24 @@ describe("Contact form", () => {
     });
     fireEvent.submit(screen.getByRole("form", { name: "Contact form" }));
 
+    formspree.state = {
+      submitting: false,
+      succeeded: true,
+      errors: null,
+    };
+    rerender(<Contact />);
+
     expect(await screen.findByRole("status")).toHaveTextContent(
-      "Thanks for your message."
+      "Thanks for your message. I'll get back to you soon."
     );
+    expect(screen.getByLabelText("Name")).toHaveValue("");
+    expect(screen.getByLabelText("Email")).toHaveValue("");
+    expect(screen.getByLabelText("Message")).toHaveValue("");
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Dismiss success message" })
+    );
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
   it("shows a clear error if Formspree rejects the message", async () => {
