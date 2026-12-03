@@ -1,5 +1,9 @@
-import person from "../assets/images/stand.svg";
+import { useForm } from "@formspree/react";
+
 export default function Contact() {
+  const [state, handleSubmit] = useForm("xrpkzgnp");
+  const formErrors = state.errors?.getFormErrors() ?? [];
+
   return (
     <div aria-labelledby="contact-title">
       <div className="overflow-hidden bg-stone-100 py-24">
@@ -13,10 +17,13 @@ export default function Contact() {
           >
             Get in touch
           </h2>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-gray-600">
+            If you have an inquiry regarding a web development project or a data analysis role, feel free to reach out directly.
+          </p>
 
           <div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 lg:items-center gap-6 md:gap-8 lg:gap-12">
-              <div className="space-y-8 lg:space-y-16 mt-8">
+            <div className="grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-2 lg:items-start lg:gap-12">
+              <div className="mt-8 space-y-8 lg:space-y-16">
                 <div className="divide-y divide-gray-200 p-4 md:p-5 border border-gray-200 rounded-xl">
                   <div className=" flex gap-x-7 py-6">
                     <svg
@@ -37,8 +44,7 @@ export default function Contact() {
                     <div className="grow">
                       <h3 className="font-bold">Address</h3>
                       <address className="mt-1  not-italic">
-                        Suite 108 Equity House, Cnr Jason Moyo and Rezende
-                        <br />
+                        Suite 108 Equity House, Cnr Jason Moyo and Rezende,
                         Harare, Zimbabwe
                       </address>
                     </div>
@@ -62,9 +68,6 @@ export default function Contact() {
                     </svg>
                     <div className="grow">
                       <h3 className="font-bold">Contact me by email</h3>
-                      <p className="mt-1 ">
-                        If you have an inquiry feel free to email me
-                      </p>
                       <a
                         className="mt-2 inline-flex items-center gap-x-2 text-sm font-medium text-gray-600 hover:text-gray-800"
                         href="mailto:info@phillipchapita.com"
@@ -93,23 +96,91 @@ export default function Contact() {
                     <div className="grow">
                       <h3 className="font-bold">Available for work</h3>
                       <p className="mt-1 ">
-                        I am currently looking for new working opportunities.
+                        I am currently open to full-time software engineering and data science opportunities.
                       </p>
                     </div>
                   </div>
                 </div>
               </div>
-              <div className="aspect-w-16 aspect-h-6 lg:aspect-h-14 overflow-hidden bg-gray-100 rounded-2xl">
-                <img
-                  className="group-hover:scale-105 scale-x-[-1] transition-transform duration-500 ease-in-out object-cover rounded-2xl"
-                  src={person}
-                  alt=""
-                  width="255"
-                  height="410"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <form
+                className="mt-8 space-y-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-8"
+                aria-label="Contact form"
+                onSubmit={handleSubmit}
+              >
+                <div>
+                  <label
+                    className="mb-2 block text-sm font-medium text-gray-800"
+                    htmlFor="contact-name"
+                  >
+                    Name
+                  </label>
+                  <input
+                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Your name"
+                    required
+                  />
+                </div>
+                <div>
+                  <label
+                    className="mb-2 block text-sm font-medium text-gray-800"
+                    htmlFor="contact-email"
+                  >
+                    Email
+                  </label>
+                  <input
+                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@example.com"
+                    required
+                  />
+                </div>
+                <div>
+                  <label
+                    className="mb-2 block text-sm font-medium text-gray-800"
+                    htmlFor="contact-message"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    className="w-full resize-y rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    placeholder="How can I help?"
+                    required
+                  />
+                </div>
+                <button
+                  className="inline-flex min-h-12 items-center justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none"
+                  type="submit"
+                  disabled={state.submitting}
+                >
+                  {state.submitting ? "Sending..." : "Send message"}
+                </button>
+                {state.succeeded && (
+                  <p
+                    className="text-sm font-medium text-emerald-700 dark:text-emerald-300"
+                    role="status"
+                  >
+                    Thanks for your message. I’ll get back to you soon.
+                  </p>
+                )}
+                {formErrors.length > 0 && (
+                  <p
+                    className="text-sm font-medium text-red-700 dark:text-red-300"
+                    role="alert"
+                  >
+                    {formErrors.map((error) => error.message).join(" ")}
+                  </p>
+                )}
+              </form>
             </div>
           </div>
         </div>

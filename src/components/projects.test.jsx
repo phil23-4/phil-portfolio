@@ -13,5 +13,11 @@ describe("Projects", () => {
       "href",
       "https://ama-sundays-market.vercel.app/"
     );
+    expect(screen.getByText("The Challenge:", { exact: true })).toBeInTheDocument();
+    expect(screen.getByText("The Solution:", { exact: true })).toBeInTheDocument();
+    expect(screen.getByText("The Result:", { exact: true })).toBeInTheDocument();
+    expect(
+      screen.getByText(/Successfully onboarded 70 local farmers/)
+    ).toBeInTheDocument();
   });
 });

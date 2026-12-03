@@ -34,7 +34,10 @@ describe("About", () => {
       within(lists[1]).getByText(/Delivered 4 client projects on time/)
     ).toBeInTheDocument();
     expect(
-      within(lists[2]).getByText(/Improved inventory management by 15%/)
+      within(lists[2]).getByText("15%", { exact: true })
     ).toBeInTheDocument();
+    expect(
+      within(lists[2]).getByText("15%", { exact: true }).tagName
+    ).toBe("STRONG");
   });
 });

@@ -4,8 +4,12 @@ const projects = [
   {
     id: 1,
     name: "AMA Sunday Farmers Market",
-    description:
-      "The AMA SUNDAY Market is in the agribusiness industry and will be involved in the sale of a wide range of farm produce from farmers in Harare and around the country.",
+    challenge:
+      "Local agricultural markets in Harare struggled with fragmented communication and decentralized vendor management, making it difficult for buyers and farmers to connect.",
+    solution:
+      "Developed a centralized, responsive web platform to facilitate direct farm-to-consumer sales. Built with Next.js and Tailwind CSS, the site features a streamlined registration process for vendors and a dynamic gallery for seasonal produce.",
+    result:
+      "Successfully onboarded 70 local farmers prior to launch and reduced vendor registration time by 50%.",
     link: "https://ama-sundays-market.vercel.app/",
     image: amasunday,
     tools: ["HTML", "React", "Tailwind CSS", "Next.js"],
@@ -30,7 +34,7 @@ export default function Projects() {
           {projects.map((project) => (
             <div
               key={project.id}
-              className="relative mt-12 min-h-[35vh] md:min-h-[75vh] border border-gray-200 rounded-xl"
+              className="group relative mt-12 min-h-[35vh] rounded-xl border border-gray-200 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none md:min-h-[75vh]"
               style={{
                 background: `url(${project.image})`,
                 backgroundRepeat: "no-repeat",
@@ -43,14 +47,29 @@ export default function Projects() {
               </span>
               <div className="relative z-10 mx-auto mt-28 max-w-xs p-6 text-center md:absolute md:bottom-0 md:start-0 md:end-0 md:mt-0 md:max-w-lg md:mx-0 md:text-start">
                 {/* <!-- Card --> */}
-                <div className="px-5 py-4 inline-block bg-white rounded-lg md:p-7">
+                <div className="inline-block rounded-lg bg-white px-5 py-4 transition-shadow duration-300 group-hover:shadow-md motion-reduce:transition-none md:p-7">
                   <div className="md:block">
                     <h3 className="text-base font-bold text-gray-800">
                       {project.name}
                     </h3>
-                    <p className="mt-2 text-gray-800">
-                      {project.description}
-                    </p>
+                    <dl className="mt-3 space-y-2 text-gray-800">
+                      <div>
+                        <dt className="inline font-bold">The Challenge:</dt>{" "}
+                        <dd className="inline">{project.challenge}</dd>
+                      </div>
+                      <div>
+                        <dt className="inline font-bold">The Solution:</dt>{" "}
+                        <dd className="inline">{project.solution}</dd>
+                      </div>
+                      <div>
+                        <dt className="inline font-bold">The Result:</dt>{" "}
+                        <dd className="inline">
+                          <strong className="font-bold text-emerald-700 dark:text-emerald-300">
+                            {project.result}
+                          </strong>
+                        </dd>
+                      </div>
+                    </dl>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {project.tools.map((tool) => (

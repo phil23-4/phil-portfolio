@@ -1,0 +1,96 @@
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import Contact from "./contact";
+
+const formspree = vi.hoisted(() => ({
+  state: {},
+  submit: vi.fn(),
+}));
+
+vi.mock("@formspree/react", () => ({
+  useForm: () => [formspree.state, formspree.submit],
+}));
+
+describe("Contact form", () => {
+  it("shows the updated contact details and inquiry copy", () => {
+    formspree.state = {
+      submitting: false,
+      succeeded: false,
+      errors: null,
+    };
+    render(<Contact />);
+
+    expect(
+      screen.getByText(/If you have an inquiry regarding a web development project/)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Suite 108 Equity House, Cnr Jason Moyo and Rezende/)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/open to full-time software engineering and data science/)
+    ).toBeInTheDocument();
+  });
+
+  afterEach(() => {
+    cleanup();
+    formspree.submit.mockReset();
+    formspree.state = {};
+  });
+
+  it("submits contact details and confirms successful delivery", async () => {
+    formspree.state = {
+      submitting: false,
+      succeeded: true,
+      errors: null,
+    };
+    render(<Contact />);
+
+    fireEvent.change(screen.getByLabelText("Name"), {
+      target: { value: "Alex Example" },
+    });
+    fireEvent.change(screen.getByLabelText("Email"), {
+      target: { value: "alex@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText("Message"), {
+      target: { value: "I'd like to discuss a project." },
+    });
+    fireEvent.submit(screen.getByRole("form", { name: "Contact form" }));
+
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      "Thanks for your message."
+    );
+  });
+
+  it("shows a clear error if Formspree rejects the message", async () => {
+    formspree.state = {
+      submitting: false,
+      succeeded: false,
+      errors: {
+        getFormErrors: () => [
+          { message: "Please verify the CAPTCHA and try again." },
+        ],
+      },
+    };
+    render(<Contact />);
+
+    fireEvent.change(screen.getByLabelText("Name"), {
+      target: { value: "Alex Example" },
+    });
+    fireEvent.change(screen.getByLabelText("Email"), {
+      target: { value: "alex@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText("Message"), {
+      target: { value: "I'd like to discuss a project." },
+    });
+    fireEvent.submit(screen.getByRole("form", { name: "Contact form" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Please verify the CAPTCHA and try again."
+    );
+  });
+});

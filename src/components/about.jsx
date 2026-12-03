@@ -24,7 +24,11 @@ const experience = [
     achievements: [
       "Engineered and shipped high-quality cross-platform digital experiences and design systems for diverse clients using React, JavaScript, and CSS.",
       "Collaborated with design teams using Figma to translate wireframes into responsive, user-centric web applications.",
-      "Improved page load times by 20% across client sites by optimizing React components.",
+      {
+        before: "Improved page load times by ",
+        metric: "20%",
+        after: " across client sites by optimizing React components.",
+      },
     ],
     tools: [
       {
@@ -56,7 +60,12 @@ const experience = [
     achievements: [
       "Developed and deployed production-ready code for client websites using HTML, CSS, and React.",
       "Conducted rigorous quality assurance and cross-browser testing to ensure mobile responsiveness and bug-free deployment.",
-      "Delivered 4 client projects on time, maintaining a 100% client satisfaction rate.",
+      {
+        before: "Delivered 4 client projects on time, maintaining a ",
+        metric: "100%",
+        after: " client satisfaction rate.",
+
+      },
     ],
     tools: [
       {
@@ -83,7 +92,12 @@ const experience = [
     achievements: [
       "Analyzed historical sales data to uncover consumer trends and purchasing patterns.",
       "Built predictive models in Python and applied regression analysis to forecast future sales demand.",
-      "Improved inventory management by 15%, reducing stock shortages and optimizing supply chain planning.",
+      {
+        before: "Improved inventory management by ",
+        metric: "15%",
+        after:
+          ", reducing stock shortages and optimizing supply chain planning.",
+      },
     ],
     tools: [
       {
@@ -232,7 +246,25 @@ export default function About() {
                         </h4>
                         <ul className="mt-2 list-disc space-y-2 ps-5 text-gray-600 leading-6 text-pretty">
                           {exp.achievements.map((achievement) => (
-                            <li key={achievement}>{achievement}</li>
+                            <li
+                              key={
+                                typeof achievement === "string"
+                                  ? achievement
+                                  : achievement.metric
+                              }
+                            >
+                              {typeof achievement === "string" ? (
+                                achievement
+                              ) : (
+                                <>
+                                  {achievement.before}
+                                  <strong className="font-bold text-emerald-700 dark:text-emerald-300">
+                                    {achievement.metric}
+                                  </strong>
+                                  {achievement.after}
+                                </>
+                              )}
+                            </li>
                           ))}
                         </ul>
 
@@ -375,9 +407,9 @@ export default function About() {
               {skills.map((skill) => (
                 <div
                   key={skill.id}
-                  className=" flex flex-col justify-center border rounded-lg text-center p-4 md:p-5 md:hover:scale-105"
+                  className="group flex flex-col justify-center rounded-lg border p-4 text-center transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none md:p-5"
                 >
-                  <div className="flex justify-center items-center size-12 bg-gradient-to-br from-blue-600 to-violet-600 rounded-lg mx-auto">
+                  <div className="mx-auto flex size-12 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-violet-600 transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none">
                     <FontAwesomeIcon
                       icon={skill.icon}
                       className="flex-shrink-0 size-7 text-white"
