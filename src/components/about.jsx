@@ -137,7 +137,7 @@ const skills = [
 ];
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title">
+    <div aria-labelledby="about-title">
       <div className="overflow-hidden bg-stone-100 py-24 lg:pt-40">
         <div className="mx-auto max-w-6xl px-10 lg:px-8">
           <p className="text-xl font-bold tracking-wide uppercase leading-10 text-gray-800 sm:text-xl">
@@ -389,6 +389,6 @@ export default function About() {
           </>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -13,7 +13,7 @@ const projects = [
 ];
 export default function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-title">
+    <div aria-labelledby="projects-title">
       <div className="overflow-hidden bg-stone-50 py-24">
         <div className="mx-auto max-w-6xl px-10 lg:px-8">
           <div className="mx-auto max-w-2xl lg:mx-0 lg:pt-20">
@@ -96,6 +96,6 @@ export default function Projects() {
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

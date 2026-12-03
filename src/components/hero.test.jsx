@@ -21,5 +21,8 @@ describe("Hero", () => {
       "href",
       "/phillip_chapita_cv.pdf"
     );
+    expect(screen.getByText("Java")).toBeInTheDocument();
+    expect(screen.getByText("Node.js")).toBeInTheDocument();
+    expect(screen.getByText("Python")).toBeInTheDocument();
   });
 });

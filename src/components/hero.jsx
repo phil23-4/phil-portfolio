@@ -3,24 +3,19 @@ import {
   AtSymbolIcon,
   BriefcaseIcon,
 } from "@heroicons/react/24/outline";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faJava, faNodeJs, faPython } from "@fortawesome/free-brands-svg-icons";
 
 const techStack = [
   {
     id: 1,
     name: "Java",
-    icon: faJava,
   },
   {
     id: 2,
     name: "Node.js",
-    icon: faNodeJs,
   },
   {
     id: 3,
     name: "Python",
-    icon: faPython,
   },
 ];
 
@@ -65,18 +60,13 @@ export default function Hero() {
                 {" "}
                 Software Developer | Data Scientist
               </p>
-              <div className="flex flex-wrap gap-6 mt-4">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {techStack.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center text-sm font-medium text-slate-700"
+                    className="rounded-full border border-slate-300 px-3 py-1 text-sm font-medium text-slate-700"
                   >
-                    <FontAwesomeIcon
-                      icon={item.icon}
-                      className="h-8 w-8 flex-none stroke-current text-slate-600"
-                      fill="none"
-                    />
-                    <span className="ml-2.5">{item.name}</span>
+                    {item.name}
                   </div>
                 ))}
               </div>

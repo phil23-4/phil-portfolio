@@ -1,7 +1,7 @@
 import person from "../assets/images/stand.svg";
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title">
+    <div aria-labelledby="contact-title">
       <div className="overflow-hidden bg-stone-100 py-24">
         <div className="mx-auto max-w-6xl px-10 lg:px-8">
           <p className="text-xl font-bold tracking-wide uppercase leading-10 text-gray-800 sm:text-xl">
@@ -114,6 +114,6 @@ export default function Contact() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

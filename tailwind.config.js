@@ -1,9 +1,6 @@
-import preline from "preline/plugin.js";
-
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
-    "./node_modules/preline/preline.js",
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
@@ -21,5 +18,4 @@ export default {
       },
     },
   },
-  plugins: [preline],
 };
