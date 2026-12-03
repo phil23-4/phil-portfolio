@@ -75,7 +75,7 @@ const experience = [
     role: "Data Analyst",
     company: "Talk City (PVT) Ltd",
     description:
-      "Conducted comprehensive data analysis on sales data to uncover trends, patterns, and insights. Built predictive models using Python and applied regression analysis to forecast sales demand, resulting in a 15% improvement in inventory management.",
+      (<>Conducted comprehensive data analysis on sales data to uncover trends, patterns, and insights. Built predictive models using Python and applied regression analysis to forecast sales demand, resulting in a <strong className="font-bold text-gray-800">15%</strong> improvement in inventory management.</>),
     tools: [
       {
         id: 0,

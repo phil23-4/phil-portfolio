@@ -1,6 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dialog, DialogPanel, PopoverGroup } from "@headlessui/react";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import {
+  Bars3Icon,
+  MoonIcon,
+  SunIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
 import useScrollPosition from "../../hooks/useScrollPosition";
 
 function classNames(...classes) {
@@ -9,7 +14,36 @@ function classNames(...classes) {
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() =>
+    document.documentElement.classList.contains("dark")
+  );
   const scrollPosition = useScrollPosition();
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDarkMode);
+    window.localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+  }, [isDarkMode]);
+
+  function toggleDarkMode() {
+    setIsDarkMode((isDark) => !isDark);
+  }
+
+  const themeToggle = (
+    <button
+      type="button"
+      className="inline-flex size-10 items-center justify-center rounded-full text-gray-800 hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+      aria-label={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
+      aria-pressed={isDarkMode}
+      onClick={toggleDarkMode}
+    >
+      {isDarkMode ? (
+        <SunIcon className="size-5" aria-hidden="true" />
+      ) : (
+        <MoonIcon className="size-5" aria-hidden="true" />
+      )}
+    </button>
+  );
+
   return (
     <header
       className={classNames(
@@ -39,7 +73,8 @@ export default function Header() {
           </a>
         </div>
         {/* Mobile Menu */}
-        <div className="flex lg:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
+          {themeToggle}
           <button
             type="button"
             className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
@@ -149,6 +184,7 @@ export default function Header() {
               </svg>
             </a>
           </div>
+          {themeToggle}
           <a
             className="inline-flex justify-center rounded-lg text-sm font-semibold py-2.5 px-4 bg-slate-900 text-white hover:bg-slate-700  ml-8"
             href="/phillip_chapita_cv.pdf"

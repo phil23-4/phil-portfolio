@@ -3,43 +3,48 @@
 
   <head>
     <meta charset="UTF-8" />
+    <script>
+      try {
+        const theme = localStorage.getItem("theme");
+        const isDarkMode =
+          theme === "dark" ||
+          (theme !== "light" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", isDarkMode);
+      } catch {
+        document.documentElement.classList.toggle(
+          "dark",
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+        );
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png"><!-- 180×180 -->
     <link rel="manifest" href="/site.webmanifest">
-    <link
-      rel="preload"
-      href="/fonts/Amsterdam%20Four_ttf%20400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href="/fonts/Amsterdam%20Four_ttf%20400.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Phillip Francis Chapita</title>
     <!-- Primary Meta Tags -->
-    <meta name="title" content="Phillip Francis Chapita" />
+    <meta name="title" content="Phillip Francis Chapita | Software Developer & Data Scientist" />
     <meta name="description"
       content="Phillip Francis Chapita is an experienced software developer and data analyst adept at complex data analysis, manipulation, and visualization." />
     <link rel="canonical" href="https://www.phillipchapita.com/">
 
-    <!-- Open Graph / Facebook -->
+    <!-- Essential Open Graph Tags -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.phillipchapita.com/" />
-    <meta property="og:title" content="Phillip Francis Chapita" />
+    <meta property="og:title" content="Phillip F. Chapita | Software Developer & Data Scientist" />
     <meta property="og:description"
-      content="Phillip Francis Chapita is an experienced software developer and data analyst adept at complex data analysis, manipulation, and visualization." />
+      content="Bridging the gap between engineering and analytics. Building full-stack web applications and developing predictive models." />
     <meta property="og:image" content="https://www.phillipchapita.com/preview.PNG" />
-    <meta property="og:image:alt" content="Phillip Francis Chapita portfolio preview" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://www.phillipchapita.com/" />
-    <meta property="twitter:title" content="Phillip Francis Chapita" />
-    <meta property="twitter:description"
-      content="Phillip Francis Chapita is an experienced software developer and data analyst adept at complex data analysis, manipulation, and visualization." />
-    <meta property="twitter:image" content="https://www.phillipchapita.com/preview.PNG" />
-
-    <!-- Meta Tags Generated with https://metatags.io -->
+    <!-- Twitter Card Tags (Essential for X/Twitter) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Phillip F. Chapita | Software Developer & Data Scientist" />
+    <meta name="twitter:description"
+      content="Bridging the gap between engineering and analytics. Building full-stack web applications and developing predictive models." />
+    <meta name="twitter:image" content="https://www.phillipchapita.com/preview.PNG" />
   </head>
 
   <body>
