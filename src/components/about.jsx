@@ -18,8 +18,8 @@ import standing from "../assets/images/standing.svg";
 
 const experience = [
   {
-    date: "July - December 2024",
-    role: "Software Developer",
+    date: "July 2024 - Present",
+    role: "Software Developer (Remote Freelancer)",
     company: "CETNOPH Enterprises",
     description:
       "Prototype, build, style, and ship high·quality websites, design systems, mobile apps, and cross platform digital experiences for a diverse array of clients using technologies such as JavaScript, React, CSS, Figma, and more",
@@ -171,7 +171,10 @@ export default function About() {
                 <img
                   src={person}
                   alt=""
+                  width="414"
+                  height="456"
                   loading="lazy"
+                  decoding="async"
                   className="h-auto w-full scale-x-[-1]"
                 />
               </div>
@@ -183,7 +186,10 @@ export default function About() {
                 <img
                   src={standing}
                   alt=""
+                  width="314"
+                  height="410"
                   loading="lazy"
+                  decoding="async"
                   className="h-auto w-full object-contain"
                 />
               </div>
@@ -344,7 +350,10 @@ export default function About() {
                 <img
                   src={work}
                   alt=""
+                  width="983"
+                  height="654"
                   loading="lazy"
+                  decoding="async"
                   className="h-auto w-full object-contain scale-x-[-1]"
                 />
               </div>

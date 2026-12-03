@@ -104,7 +104,10 @@ export default function Contact() {
                   className="group-hover:scale-105 scale-x-[-1] transition-transform duration-500 ease-in-out object-cover rounded-2xl"
                   src={person}
                   alt=""
+                  width="255"
+                  height="410"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>
