@@ -6,26 +6,26 @@ export default function Contact() {
 
   return (
     <div aria-labelledby="contact-title">
-      <div className="overflow-hidden bg-stone-100 py-24">
-        <div className="mx-auto max-w-6xl px-10 lg:px-8">
-          <p className="text-xl font-bold tracking-wide uppercase leading-10 text-gray-800 sm:text-xl">
+      <div className="overflow-hidden bg-stone-100 py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+          <p className="text-sm font-bold tracking-wide uppercase leading-7 text-gray-800 sm:text-xl sm:leading-10">
             <span className="text-orange-600 "> /</span> Contact Me
           </p>
           <h2
             id="contact-title"
-            className="text-2xl font-bold tracking-wide leading-10 text-gray-800 sm:text-5xl mt-6"
+            className="mt-4 text-3xl font-bold tracking-tight leading-tight text-gray-800 sm:mt-6 sm:text-5xl sm:leading-10"
           >
             Get in touch
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-gray-600">
+          <p className="mt-4 max-w-2xl text-base leading-7 text-gray-600 sm:mt-5">
             If you have an inquiry regarding a web development project or a data analysis role, feel free to reach out directly.
           </p>
 
           <div>
-            <div className="grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-2 lg:items-start lg:gap-12">
-              <div className="mt-8 space-y-8 lg:space-y-16">
-                <div className="divide-y divide-gray-200 p-4 md:p-5 border border-gray-200 rounded-xl">
-                  <div className=" flex gap-x-7 py-6">
+            <div className="grid grid-cols-1 gap-5 md:gap-8 lg:grid-cols-2 lg:items-start lg:gap-12">
+              <div className="order-2 mt-5 space-y-8 lg:order-1 lg:mt-8 lg:space-y-16">
+                <div className="divide-y divide-gray-200 rounded-xl border border-gray-200 p-4 sm:p-5">
+                  <div className="flex gap-x-4 py-5 sm:gap-x-7 sm:py-6">
                     <svg
                       className="flex-shrink-0 size-6 mt-1.5"
                       xmlns="http://www.w3.org/2000/svg"
@@ -43,14 +43,14 @@ export default function Contact() {
                     </svg>
                     <div className="grow">
                       <h3 className="font-bold">Address</h3>
-                      <address className="mt-1  not-italic">
+                      <address className="mt-1 text-sm leading-6 not-italic sm:text-base">
                         Suite 108 Equity House, Cnr Jason Moyo and Rezende,
                         Harare, Zimbabwe
                       </address>
                     </div>
                   </div>
 
-                  <div className=" flex gap-x-7 py-6">
+                  <div className="flex gap-x-4 py-5 sm:gap-x-7 sm:py-6">
                     <svg
                       className="flex-shrink-0 size-5 mt-1.5"
                       xmlns="http://www.w3.org/2000/svg"
@@ -77,7 +77,7 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <div className=" flex gap-x-7 py-6">
+                  <div className="flex gap-x-4 py-5 sm:gap-x-7 sm:py-6">
                     <svg
                       className="flex-shrink-0 size-6 mt-1.5"
                       xmlns="http://www.w3.org/2000/svg"
@@ -95,7 +95,7 @@ export default function Contact() {
                     </svg>{" "}
                     <div className="grow">
                       <h3 className="font-bold">Available for work</h3>
-                      <p className="mt-1 ">
+                      <p className="mt-1 text-sm leading-6 text-gray-600 dark:text-gray-300 sm:text-base">
                         I am currently open to full-time software engineering and data science opportunities.
                       </p>
                     </div>
@@ -103,7 +103,7 @@ export default function Contact() {
                 </div>
               </div>
               <form
-                className="mt-8 space-y-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-8"
+                className="order-1 mt-5 space-y-5 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:mt-8 sm:p-6 md:p-8 lg:order-2 dark:bg-slate-800"
                 aria-label="Contact form"
                 onSubmit={handleSubmit}
               >
@@ -115,7 +115,7 @@ export default function Contact() {
                     Name
                   </label>
                   <input
-                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-emerald-300 dark:focus:ring-emerald-300/30"
                     id="contact-name"
                     name="name"
                     type="text"
@@ -132,7 +132,7 @@ export default function Contact() {
                     Email
                   </label>
                   <input
-                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-emerald-300 dark:focus:ring-emerald-300/30"
                     id="contact-email"
                     name="email"
                     type="email"
@@ -149,7 +149,7 @@ export default function Contact() {
                     Message
                   </label>
                   <textarea
-                    className="w-full resize-y rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    className="min-h-32 w-full resize-y rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-emerald-300 dark:focus:ring-emerald-300/30"
                     id="contact-message"
                     name="message"
                     rows="5"
@@ -158,7 +158,7 @@ export default function Contact() {
                   />
                 </div>
                 <button
-                  className="inline-flex min-h-12 items-center justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none"
+                  className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none sm:w-auto dark:focus-visible:outline-emerald-300"
                   type="submit"
                   disabled={state.submitting}
                 >

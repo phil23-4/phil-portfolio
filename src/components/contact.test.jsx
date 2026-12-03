@@ -34,6 +34,16 @@ describe("Contact form", () => {
     expect(
       screen.getByText(/open to full-time software engineering and data science/)
     ).toBeInTheDocument();
+    expect(screen.getByRole("form", { name: "Contact form" })).toHaveClass(
+      "order-1",
+      "lg:order-2",
+      "sm:p-6"
+    );
+    expect(screen.getByLabelText("Email")).toHaveClass("dark:bg-slate-900");
+    expect(screen.getByRole("button", { name: "Send message" })).toHaveClass(
+      "w-full",
+      "focus-visible:outline"
+    );
   });
 
   afterEach(() => {

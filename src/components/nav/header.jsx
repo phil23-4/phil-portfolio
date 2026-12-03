@@ -31,7 +31,7 @@ export default function Header() {
   const themeToggle = (
     <button
       type="button"
-      className="inline-flex size-10 items-center justify-center rounded-full text-gray-800 hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+      className="inline-flex size-11 items-center justify-center rounded-full text-gray-800 transition-colors hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
       aria-label={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
       aria-pressed={isDarkMode}
       onClick={toggleDarkMode}
@@ -48,8 +48,8 @@ export default function Header() {
     <header
       className={classNames(
         scrollPosition > 0
-          ? "sticky inset-x-0 top-0 z-40 bg-stone-50 shadow-sm"
-          : "flex-none bg-stone-50 opacity-95",
+          ? "sticky inset-x-0 top-0 z-40 bg-stone-50 shadow-sm dark:bg-slate-950"
+          : "flex-none bg-stone-50 opacity-95 dark:bg-slate-950",
         "w-full text-sm font-semibold leading-6 text-slate-900"
       )}
     >
@@ -77,7 +77,7 @@ export default function Header() {
           {themeToggle}
           <button
             type="button"
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
+            className="-m-2.5 inline-flex size-11 items-center justify-center rounded-md text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
             onClick={() => setMobileMenuOpen(true)}
           >
             <span className="sr-only">Open main menu</span>
@@ -105,10 +105,10 @@ export default function Header() {
             Contact
           </a>
         </PopoverGroup>
-        <div className="hidden lg:ml-8 lg:flex lg:items-center lg:border-l lg:border-slate-900/15 lg:pl-8">
+        <div className="hidden lg:ml-8 lg:flex lg:items-center lg:border-l lg:border-slate-900/15 lg:pl-8 dark:lg:border-slate-700">
           <div className="lg:ms-1 flex">
             <a
-              className="inline-flex flex-shrink-0 justify-center items-center size-9 font-medium rounded-full text-gray-800 hover:bg-gray-200"
+              className="inline-flex size-11 flex-shrink-0 items-center justify-center rounded-full text-gray-800 transition-colors hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
               href="https://www.figma.com/@phillipchapita"
               target="_blank"
               rel="noopener noreferrer"
@@ -146,7 +146,7 @@ export default function Header() {
               </svg>
             </a>
             <a
-              className="inline-flex flex-shrink-0 justify-center items-center size-9 font-medium rounded-full text-gray-800 hover:bg-gray-200"
+              className="inline-flex size-11 flex-shrink-0 items-center justify-center rounded-full text-gray-800 transition-colors hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
               href="https://github.com/phil23-4"
               target="_blank"
               rel="noopener noreferrer"
@@ -165,7 +165,7 @@ export default function Header() {
               </svg>
             </a>
             <a
-              className="inline-flex flex-shrink-0 justify-center items-center size-9 font-medium rounded-full text-gray-800 hover:bg-gray-200"
+              className="inline-flex size-11 flex-shrink-0 items-center justify-center rounded-full text-gray-800 transition-colors hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
               href="https://www.upwork.com/freelancers/~019a6fc81ef4592218?mp_source=share"
               target="_blank"
               rel="noopener noreferrer"
@@ -186,7 +186,7 @@ export default function Header() {
           </div>
           {themeToggle}
           <a
-            className="inline-flex justify-center rounded-lg text-sm font-semibold py-2.5 px-4 bg-slate-900 text-white hover:bg-slate-700  ml-8"
+            className="ml-8 inline-flex min-h-11 items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
             href="/phillip_chapita_cv.pdf"
             target="_blank"
             rel="noopener noreferrer"
@@ -203,7 +203,7 @@ export default function Header() {
         onClose={setMobileMenuOpen}
       >
         <div className="fixed inset-0 z-50" />
-        <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm">
+        <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-5 py-5 text-gray-900 shadow-2xl dark:bg-slate-900 dark:text-slate-100 sm:max-w-sm sm:px-6 sm:py-6">
           <div className="flex items-center justify-between">
             <a href="/" className="-m-1.5 p-1.5">
               <span className="sr-only">Phillip Chapita</span>
@@ -213,7 +213,7 @@ export default function Header() {
             </a>
             <button
               type="button"
-              className="-m-2.5 rounded-md p-2.5 text-gray-700"
+              className="-m-2.5 inline-flex size-11 items-center justify-center rounded-md text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
               onClick={() => setMobileMenuOpen(false)}
             >
               <span className="sr-only">Close menu</span>
@@ -225,21 +225,21 @@ export default function Header() {
               <div className="space-y-2 py-6">
                 <a
                   href="/"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+                  className="-mx-3 flex min-h-12 items-center rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Home
                 </a>
                 <a
                   href="#about"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+                  className="-mx-3 flex min-h-12 items-center rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   About
                 </a>
                 <a
                   href="#projects"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+                  className="-mx-3 flex min-h-12 items-center rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Portfolio
@@ -247,7 +247,7 @@ export default function Header() {
 
                 <a
                   href="#contact"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+                  className="-mx-3 flex min-h-12 items-center rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Contact

@@ -9,6 +9,12 @@ describe("Projects", () => {
     expect(
       screen.getByRole("heading", { name: "AMA Sunday Farmers Market" })
     ).toBeInTheDocument();
+    expect(screen.getByRole("article")).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: "Preview of the AMA Sunday Farmers Market website",
+      })
+    ).toHaveClass("aspect-[16/9]");
     expect(screen.getByRole("link", { name: /visit website/i })).toHaveAttribute(
       "href",
       "https://ama-sundays-market.vercel.app/"

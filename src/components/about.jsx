@@ -126,20 +126,20 @@ const education = [
 export default function About() {
   return (
     <div aria-labelledby="about-title">
-      <div className="overflow-hidden bg-stone-100 py-24 lg:pt-40">
-        <div className="mx-auto max-w-6xl px-10 lg:px-8">
-          <p className="text-xl font-bold tracking-wide uppercase leading-10 text-gray-800 sm:text-xl">
+      <div className="overflow-hidden bg-stone-100 py-16 sm:py-20 lg:py-24 lg:pt-40">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+          <p className="text-sm font-bold tracking-wide uppercase leading-7 text-gray-800 sm:text-xl sm:leading-10">
             <span className="text-orange-600 "> /</span> About Me
           </p>
           <div className="flex flex-col md:flex-row">
             <div className="basis-1/2 md:basis-2/4">
               <h2
                 id="about-title"
-                className="text-2xl font-bold tracking-wide leading-10 text-gray-800 sm:text-5xl mt-6"
+                className="mt-4 text-3xl font-bold tracking-tight leading-tight text-gray-800 sm:mt-6 sm:text-5xl sm:leading-10"
               >
                 A bit about myself
               </h2>
-              <p className="mt-6 text-base leading-7 text-pretty text-gray-600">
+              <p className="mt-5 text-base leading-7 text-pretty text-gray-600 sm:mt-6">
                 I am a developer from Zimbabwe with a dual focus: building scalable software and analyzing complex data.
               </p>
               <p className="mt-4 text-base leading-7 text-gray-600">
@@ -180,24 +180,24 @@ export default function About() {
 
             <div className="basis-full md:basis-1/2">
               <div className="mx-auto max-w-2xl lg:mx-0">
-                <h3 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
+                <h3 className="mt-10 text-2xl font-bold tracking-tight text-gray-900 sm:mt-16">
                   Work Experience
                 </h3>
                 {/* <!-- Timeline --> */}
                 <div className="mt-8">
                   {/* <!-- Item --> */}
                   {experience.map((exp) => (
-                    <div key={exp.company} className="flex gap-x-4">
+                    <div key={exp.company} className="flex flex-col gap-y-2 border-b border-gray-200 py-5 last:border-0 sm:flex-row sm:gap-x-4 sm:border-0 sm:py-0">
                       {/* <!-- Left Content --> */}
-                      <div className="w-1/4 text-end">
-                        <span className="text-xs font-semibold text-gray-800">
+                      <div className="w-full text-start sm:w-1/4 sm:pt-1 sm:text-end">
+                        <span className="text-xs font-semibold text-gray-800 sm:text-xs">
                           {exp.date}
                         </span>
                       </div>
                       {/* <!-- End Left Content --> */}
 
                       {/* <!-- Icon --> */}
-                      <div className="relative last:after:hidden after:absolute after:top-7 after:bottom-0 after:start-3.5 after:w-px after:-translate-x-[0.5px] after:bg-gray-200">
+                      <div className="relative hidden last:after:hidden after:absolute after:top-7 after:bottom-0 after:start-3.5 after:w-px after:-translate-x-[0.5px] after:bg-gray-200 sm:block">
                         <div className="relative z-10 size-7 flex justify-center items-center">
                           <div className="size-2 rounded-full bg-gray-400"></div>
                         </div>
@@ -205,11 +205,11 @@ export default function About() {
                       {/* <!-- End Icon --> */}
 
                       {/* <!-- Right Content --> */}
-                      <div className="grow pt-0.5 pb-8 w-3/4">
-                        <h4 className="flex gap-x-1.5 font-bold text-gray-800">
+                      <div className="w-full grow pt-0.5 pb-2 sm:w-3/4 sm:pb-8">
+                        <h4 className="font-bold leading-6 text-gray-800 sm:flex sm:gap-x-1.5">
                           {exp.role} @ {exp.company}
                         </h4>
-                        <ul className="mt-2 list-disc space-y-2 ps-5 text-gray-600 leading-6 text-pretty">
+                        <ul className="mt-2 list-disc space-y-2 ps-5 text-sm leading-6 text-gray-600 text-pretty sm:text-base">
                           {exp.achievements.map((achievement) => (
                             <li
                               key={
@@ -236,7 +236,7 @@ export default function About() {
                         {exp.tools.map((tool) => (
                           <div
                             key={tool.id}
-                            className="mt-1 -ms-1 p-1 inline-flex items-center gap-x-2 text-sm  border border-transparent text-slate-900 hover:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none"
+                            className="mt-1 -ms-1 inline-flex min-h-9 items-center gap-x-2 rounded-md border border-transparent p-1 text-sm text-slate-900 transition-colors hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50 dark:text-slate-200"
                           >
                             <FontAwesomeIcon
                               icon={tool.icon}
@@ -251,7 +251,7 @@ export default function About() {
                     </div>
                   ))}
                   <a
-                    className="group flex group-hover:scale-x-105 mt-8 items-center gap-2 text-sm font-medium text-gray-800 hover:text-gray-500"
+                    className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-gray-800 transition-colors hover:text-gray-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300 sm:mt-8"
                     href="/phillip_chapita_cv.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -283,14 +283,14 @@ export default function About() {
           <div className="flex flex-col md:flex-row">
             <div className="basis-full md:basis-1/2">
               <div className="mx-auto max-w-2xl lg:mx-0">
-                <h3 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
+                <h3 className="mt-10 text-2xl font-bold tracking-tight text-gray-900 sm:mt-16">
                   Education History
                 </h3>
                 {/* <!-- Timeline --> */}
                 <div className="mt-8">
                   {/* <!-- Item --> */}
                   {education.map((edu) => (
-                    <div key={edu.name} className="flex gap-x-3">
+                    <div key={edu.name} className="flex gap-x-3 border-b border-gray-200 py-4 last:border-0 sm:border-0 sm:py-0">
                       {/* <!-- Left Content --> */}
                       <div className="text-start">
                         <span className="text-xs font-semibold text-gray-700">
@@ -312,7 +312,7 @@ export default function About() {
                         <h4 className="flex gap-x-1.5 font-bold text-gray-800">
                           {edu.name}
                         </h4>
-                        <p className="flex gap-x-1.5 text-sm text-gray-800">
+                        <p className="text-sm leading-6 text-gray-700 dark:text-gray-300 sm:flex sm:gap-x-1.5">
                           {edu.school}
                         </p>
                       </div>
@@ -320,7 +320,7 @@ export default function About() {
                     </div>
                   ))}
                   <a
-                    className="group flex group-hover:scale-x-105 mt-8 items-center gap-2 text-sm font-medium text-gray-800 hover:text-gray-500"
+                    className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-gray-800 transition-colors hover:text-gray-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300 sm:mt-8"
                     href="/phillip_chapita_cv.pdf"
                     target="_blank"
                     rel="noopener noreferrer"

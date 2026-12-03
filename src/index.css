@@ -14,9 +14,12 @@ html.dark {
 }
 
 .dark .bg-stone-50,
-.dark .bg-white,
 .dark .bg-gray-50 {
   background-color: #0f172a;
+}
+
+.dark .bg-white {
+  background-color: #1e293b;
 }
 
 .dark .bg-stone-100,
@@ -80,4 +83,23 @@ html.dark {
 .dark .hover\:text-gray-800:hover,
 .dark .hover\:text-gray-500:hover {
   color: #e2e8f0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+.dark :where(a, button, input, textarea, select):focus-visible {
+  outline-color: #a7f3d0;
 }

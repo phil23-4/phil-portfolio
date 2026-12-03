@@ -1,7 +1,7 @@
 export default function Footer() {
   let currentYear = new Date().getFullYear();
   return (
-    <footer className="w-full py-14 bg-stone-50">
+    <footer className="w-full bg-stone-50 py-12 transition-colors dark:bg-slate-950 sm:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <a
@@ -11,29 +11,29 @@ export default function Footer() {
           >
             Phillip Chapita
           </a>
-          <ul className="font-medium flex items-center justify-center flex-col gap-7 md:flex-row md:gap-12 transition-all duration-500 py-16 border-b border-gray-200">
+          <ul className="flex flex-col items-center justify-center gap-2 border-b border-gray-200 py-8 font-medium sm:flex-row sm:gap-7 sm:py-10 md:gap-12">
             <li>
-              <a href="#about" className="text-gray-800 hover:text-gray-900">
+              <a href="#about" className="inline-flex min-h-11 items-center rounded px-3 text-gray-800 transition-colors hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300">
                 About
               </a>
             </li>
             <li>
               <a
                 href="#projects"
-                className=" text-gray-800 hover:text-gray-900"
+                className="inline-flex min-h-11 items-center rounded px-3 text-gray-800 transition-colors hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
               >
                 Projects
               </a>
             </li>
             <li>
-              <a href="#contact" className=" text-gray-800 hover:text-gray-900">
+              <a href="#contact" className="inline-flex min-h-11 items-center rounded px-3 text-gray-800 transition-colors hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300">
                 Contact
               </a>
             </li>
           </ul>
-          <div className="flex gap-9 justify-center items-center my-12">
+          <div className="my-8 flex items-center justify-center gap-6 sm:my-10 sm:gap-9">
             <a
-              className="block w-9 h-9 text-gray-900 transition-all duration-500 "
+              className="inline-flex size-11 items-center justify-center rounded-full text-gray-900 transition-colors hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
               href="https://www.figma.com/@phillipchapita"
               target="_blank"
               rel="noopener noreferrer"
@@ -71,7 +71,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              className="block w-9 h-9 text-gray-900 transition-all duration-500text-gray-800 "
+              className="inline-flex size-11 items-center justify-center rounded-full text-gray-900 transition-colors hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
               href="https://github.com/phil23-4"
               target="_blank"
               rel="noopener noreferrer"
@@ -90,7 +90,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              className="block w-9 h-9 text-gray-900 transition-all duration-500 "
+              className="inline-flex size-11 items-center justify-center rounded-full text-gray-900 transition-colors hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
               href="https://www.upwork.com/freelancers/~019a6fc81ef4592218?mp_source=share"
               target="_blank"
               rel="noopener noreferrer"
@@ -109,7 +109,7 @@ export default function Footer() {
               </svg>
             </a>
           </div>
-          <span className="text-center block font-normal text-sm leading-6 text-gray-900">
+          <span className="block text-center text-sm font-normal leading-6 text-gray-700 dark:text-gray-300">
             &copy; {currentYear}{" "}
             <a href="https://www.phillipchapita.com">Phillip Francis Chapita</a>
             . All rights reserved.

@@ -23,8 +23,10 @@ describe("About", () => {
       (heading) => heading.textContent === "Work Experience"
     );
     const experience = experienceHeading.parentElement;
+    const firstTimelineItem = experience.querySelector(".mt-8 > div");
     const lists = within(experience).getAllByRole("list");
 
+    expect(firstTimelineItem).toHaveClass("flex-col");
     expect(lists).toHaveLength(3);
     expect(within(lists[0]).getAllByRole("listitem")).toHaveLength(3);
     expect(within(lists[0]).getByText("20%", { exact: true })).toBeInTheDocument();
