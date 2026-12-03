@@ -37,9 +37,14 @@ describe("Contact form", () => {
     expect(screen.getByRole("form", { name: "Contact form" })).toHaveClass(
       "order-1",
       "lg:order-2",
-      "sm:p-6"
+      "sm:p-7",
+      "dark:bg-slate-800"
     );
-    expect(screen.getByLabelText("Email")).toHaveClass("dark:bg-slate-900");
+    expect(screen.getByRole("heading", { name: "Send a message" })).toBeVisible();
+    expect(screen.getByLabelText("Email")).toHaveClass(
+      "dark:bg-slate-900",
+      "focus:border-emerald-700"
+    );
     expect(screen.getByRole("button", { name: "Send message" })).toHaveClass(
       "w-full",
       "focus-visible:outline"

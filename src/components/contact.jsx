@@ -1,7 +1,9 @@
 import { useForm } from "@formspree/react";
 
+const formId = import.meta.env.VITE_FORMSPREE_FORM_ID || "xrpkzgnp";
+
 export default function Contact() {
-  const [state, handleSubmit] = useForm("xrpkzgnp");
+  const [state, handleSubmit] = useForm(formId);
   const formErrors = state.errors?.getFormErrors() ?? [];
 
   return (
@@ -24,10 +26,10 @@ export default function Contact() {
           <div>
             <div className="grid grid-cols-1 gap-5 md:gap-8 lg:grid-cols-2 lg:items-start lg:gap-12">
               <div className="order-2 mt-5 space-y-8 lg:order-1 lg:mt-8 lg:space-y-16">
-                <div className="divide-y divide-gray-200 rounded-xl border border-gray-200 p-4 sm:p-5">
+                <div className="divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white/70 p-4 shadow-sm sm:p-5 dark:bg-slate-800/70">
                   <div className="flex gap-x-4 py-5 sm:gap-x-7 sm:py-6">
                     <svg
-                      className="flex-shrink-0 size-6 mt-1.5"
+                      className="flex-shrink-0 size-6 mt-1.5 text-emerald-700 dark:text-emerald-300"
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
                       height="24"
@@ -42,17 +44,16 @@ export default function Contact() {
                       <circle cx="12" cy="10" r="3" />
                     </svg>
                     <div className="grow">
-                      <h3 className="font-bold">Address</h3>
+                      <h3 className="font-bold">Location</h3>
                       <address className="mt-1 text-sm leading-6 not-italic sm:text-base">
-                        Suite 108 Equity House, Cnr Jason Moyo and Rezende,
-                        Harare, Zimbabwe
+                        Shanghai, China
                       </address>
                     </div>
                   </div>
 
                   <div className="flex gap-x-4 py-5 sm:gap-x-7 sm:py-6">
                     <svg
-                      className="flex-shrink-0 size-5 mt-1.5"
+                      className="flex-shrink-0 size-5 mt-1.5 text-emerald-700 dark:text-emerald-300"
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
                       height="24"
@@ -69,7 +70,7 @@ export default function Contact() {
                     <div className="grow">
                       <h3 className="font-bold">Contact me by email</h3>
                       <a
-                        className="mt-2 inline-flex items-center gap-x-2 text-sm font-medium text-gray-600 hover:text-gray-800"
+                        className="mt-2 inline-flex min-h-11 items-center gap-x-2 rounded-md text-sm font-semibold text-emerald-800 transition-colors hover:text-emerald-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-emerald-300 dark:hover:text-emerald-200 dark:focus-visible:outline-emerald-300"
                         href="mailto:info@phillipchapita.com"
                       >
                         info@phillipchapita.com
@@ -79,7 +80,7 @@ export default function Contact() {
 
                   <div className="flex gap-x-4 py-5 sm:gap-x-7 sm:py-6">
                     <svg
-                      className="flex-shrink-0 size-6 mt-1.5"
+                      className="flex-shrink-0 size-6 mt-1.5 text-emerald-700 dark:text-emerald-300"
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
                       height="24"
@@ -103,19 +104,28 @@ export default function Contact() {
                 </div>
               </div>
               <form
-                className="order-1 mt-5 space-y-5 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:mt-8 sm:p-6 md:p-8 lg:order-2 dark:bg-slate-800"
+                className="order-1 mt-5 space-y-5 rounded-2xl border border-emerald-950/10 bg-white p-5 shadow-sm transition-colors sm:mt-8 sm:p-7 md:p-8 lg:order-2 dark:border-slate-700 dark:bg-slate-800"
                 aria-label="Contact form"
                 onSubmit={handleSubmit}
               >
+                <div className="mb-1 border-b border-gray-200 pb-4 dark:border-slate-700">
+                  <h3 className="text-xl font-bold tracking-tight text-gray-800 sm:text-2xl">
+                    Send a message
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-gray-600">
+                    Fill out the form and I&apos;ll get back to you as soon as I
+                    can.
+                  </p>
+                </div>
                 <div>
                   <label
-                    className="mb-2 block text-sm font-medium text-gray-800"
+                    className="mb-2 block text-sm font-semibold text-gray-800"
                     htmlFor="contact-name"
                   >
                     Name
                   </label>
                   <input
-                    className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-emerald-300 dark:focus:ring-emerald-300/30"
+                    className="min-h-12 w-full rounded-xl border border-slate-300 bg-stone-50 px-4 py-3 text-gray-900 placeholder:text-gray-500 transition-colors focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-emerald-300 dark:focus:ring-emerald-300/30"
                     id="contact-name"
                     name="name"
                     type="text"
@@ -126,13 +136,13 @@ export default function Contact() {
                 </div>
                 <div>
                   <label
-                    className="mb-2 block text-sm font-medium text-gray-800"
+                    className="mb-2 block text-sm font-semibold text-gray-800"
                     htmlFor="contact-email"
                   >
                     Email
                   </label>
                   <input
-                    className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-emerald-300 dark:focus:ring-emerald-300/30"
+                    className="min-h-12 w-full rounded-xl border border-slate-300 bg-stone-50 px-4 py-3 text-gray-900 placeholder:text-gray-500 transition-colors focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-emerald-300 dark:focus:ring-emerald-300/30"
                     id="contact-email"
                     name="email"
                     type="email"
@@ -143,13 +153,13 @@ export default function Contact() {
                 </div>
                 <div>
                   <label
-                    className="mb-2 block text-sm font-medium text-gray-800"
+                    className="mb-2 block text-sm font-semibold text-gray-800"
                     htmlFor="contact-message"
                   >
                     Message
                   </label>
                   <textarea
-                    className="min-h-32 w-full resize-y rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-emerald-300 dark:focus:ring-emerald-300/30"
+                    className="min-h-32 w-full resize-y rounded-xl border border-slate-300 bg-stone-50 px-4 py-3 text-gray-900 placeholder:text-gray-500 transition-colors focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-emerald-300 dark:focus:ring-emerald-300/30"
                     id="contact-message"
                     name="message"
                     rows="5"
