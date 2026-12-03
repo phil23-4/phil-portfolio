@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
-import { Dialog, DialogPanel, PopoverGroup } from "@headlessui/react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import {
   Bars3Icon,
   MoonIcon,
   SunIcon,
-  XMarkIcon,
 } from "@heroicons/react/24/outline";
 import useScrollPosition from "../../hooks/useScrollPosition";
+
+const MobileMenu = lazy(() => import("./mobile-menu"));
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -79,12 +79,14 @@ export default function Header() {
             type="button"
             className="-m-2.5 inline-flex size-11 items-center justify-center rounded-md text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
             onClick={() => setMobileMenuOpen(true)}
+            onFocus={() => import("./mobile-menu")}
+            onPointerEnter={() => import("./mobile-menu")}
           >
             <span className="sr-only">Open main menu</span>
             <Bars3Icon className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
-        <PopoverGroup className="hidden lg:flex  lg:gap-x-10">
+        <div className="hidden lg:flex lg:gap-x-10">
           <a
             href="#about"
             className="text-sm font-semibold leading-6 text-gray-900"
@@ -104,7 +106,7 @@ export default function Header() {
           >
             Contact
           </a>
-        </PopoverGroup>
+        </div>
         <div className="hidden lg:ml-8 lg:flex lg:items-center lg:border-l lg:border-slate-900/15 lg:pl-8 dark:lg:border-slate-700">
           <div className="lg:ms-1 flex">
             {/* <a
@@ -197,75 +199,11 @@ export default function Header() {
           </a>{" "}
         </div>
       </nav>
-      <Dialog
-        className="lg:hidden"
-        open={mobileMenuOpen}
-        onClose={setMobileMenuOpen}
-      >
-        <div className="fixed inset-0 z-50" />
-        <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-5 py-5 text-gray-900 shadow-2xl dark:bg-slate-900 dark:text-slate-100 sm:max-w-sm sm:px-6 sm:py-6">
-          <div className="flex items-center justify-between">
-            <a href="/" className="-m-1.5 p-1.5">
-              <span className="sr-only">Phillip Chapita</span>
-              <p className="h-5 w-auto text-sm font-amsterdam">
-                Phillip Chapita
-              </p>
-            </a>
-            <button
-              type="button"
-              className="-m-2.5 inline-flex size-11 items-center justify-center rounded-md text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <span className="sr-only">Close menu</span>
-              <XMarkIcon className="h-6 w-6" aria-hidden="true" />
-            </button>
-          </div>
-          <div className="mt-6 flow-root">
-            <div className="-my-6 divide-y divide-gray-500/10">
-              <div className="space-y-2 py-6">
-                <a
-                  href="/"
-                  className="-mx-3 flex min-h-12 items-center rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Home
-                </a>
-                <a
-                  href="#about"
-                  className="-mx-3 flex min-h-12 items-center rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  About
-                </a>
-                <a
-                  href="#projects"
-                  className="-mx-3 flex min-h-12 items-center rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Portfolio
-                </a>
-
-                <a
-                  href="#contact"
-                  className="-mx-3 flex min-h-12 items-center rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Contact
-                </a>
-              </div>
-              <div className="py-6">
-                <a
-                  href="#contact"
-                  className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Hire Me
-                </a>
-              </div>
-            </div>
-          </div>
-        </DialogPanel>
-      </Dialog>
+      {mobileMenuOpen && (
+        <Suspense fallback={null}>
+          <MobileMenu onClose={setMobileMenuOpen} />
+        </Suspense>
+      )}
       <div
         className={classNames(
           scrollPosition > 500 ? "fixed bottom-0 right-0 p-4" : "hidden"

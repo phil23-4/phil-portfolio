@@ -1,10 +1,9 @@
-import { SpeedInsights } from "@vercel/speed-insights/react";
-import { Analytics } from "@vercel/analytics/react";
 import "./App.css";
 import Header from "./components/nav/header";
 import Hero from "./components/hero";
 import createDeferredSection from "./components/deferred-section";
 import Footer from "./components/nav/footer";
+import DeferredAnalytics from "./components/deferred-analytics";
 
 const AboutSection = createDeferredSection({
   id: "about",
@@ -36,8 +35,7 @@ function App() {
         <ContactSection />
       </main>
       <Footer />
-      <SpeedInsights />
-      <Analytics />
+      <DeferredAnalytics />
     </>
   );
 }

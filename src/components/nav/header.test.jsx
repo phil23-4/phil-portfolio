@@ -1,8 +1,16 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import Header from "./header";
 
 describe("Header theme toggle", () => {
+  afterEach(cleanup);
+
   it("toggles the page theme and persists the selection", async () => {
     window.localStorage.clear();
     document.documentElement.classList.remove("dark");
@@ -20,6 +28,23 @@ describe("Header theme toggle", () => {
     await waitFor(() => {
       expect(document.documentElement).toHaveClass("dark");
       expect(window.localStorage.getItem("theme")).toBe("dark");
+    });
+
+  });
+
+  it("loads the mobile menu on demand and closes it after navigation", async () => {
+    render(<Header />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Open main menu" }));
+    const portfolioLink = await screen.findByRole("link", { name: "Portfolio" });
+
+    expect(portfolioLink).toHaveAttribute("href", "#projects");
+    fireEvent.click(portfolioLink);
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("link", { name: "Portfolio" })
+      ).not.toBeInTheDocument();
     });
   });
 });
