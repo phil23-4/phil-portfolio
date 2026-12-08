@@ -252,7 +252,7 @@ export default function About() {
                   ))}
                   <a
                     className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-gray-800 transition-colors hover:text-gray-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300 sm:mt-8"
-                    href="/phillip_chapita_cv.pdf"
+                    href="/Phillip_F_Chapita_Data_Analyst_Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -321,7 +321,7 @@ export default function About() {
                   ))}
                   <a
                     className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-gray-800 transition-colors hover:text-gray-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300 sm:mt-8"
-                    href="/phillip_chapita_cv.pdf"
+                    href="/Phillip_F_Chapita_Data_Analyst_Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

@@ -189,7 +189,7 @@ export default function Header() {
           {themeToggle}
           <a
             className="ml-8 inline-flex min-h-11 items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 dark:focus-visible:outline-emerald-300"
-            href="/phillip_chapita_cv.pdf"
+            href="/Phillip_F_Chapita_Data_Analyst_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >
