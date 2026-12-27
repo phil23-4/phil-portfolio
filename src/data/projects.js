@@ -1,4 +1,5 @@
 import gamblershotline from "../assets/images/gambleshotlinezimbabwe.webp";
+import gamblershotlineCard from "../assets/images/gambleshotlinezimbabwe-card.webp";
 import financialPipeline from "../assets/images/financial-pipeline.svg";
 import vision from "../assets/images/visitzim-live.webp";
 
@@ -139,9 +140,12 @@ export const projects = [
     liveLink: "https://www.gamblershotlinezimbabwe.co.zw/",
     liveLinkLabel: "Visit the live site",
     image: gamblershotline,
+    cardImage: gamblershotlineCard,
     imageAlt: "Preview of the Gamblers Hotline Zimbabwe support platform",
     imageWidth: 3380,
     imageHeight: 1848,
+    cardImageWidth: 1600,
+    cardImageHeight: 875,
     featured: false,
     credit: "Working prototype for Cedric Ndoro",
     role: "Front-end developer",

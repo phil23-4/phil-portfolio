@@ -42,12 +42,12 @@ describe("Projects", () => {
       screen.getByRole("img", {
         name: "Preview of the Gamblers Hotline Zimbabwe support platform",
       })
-    ).toHaveAttribute("width", "3380");
+    ).toHaveAttribute("width", "1600");
     expect(
       screen.getByRole("img", {
         name: "Preview of the Gamblers Hotline Zimbabwe support platform",
       })
-    ).toHaveAttribute("height", "1848");
+    ).toHaveAttribute("height", "875");
     expect(
       screen.getByRole("img", {
         name: "Architecture diagram for the Financial Pipeline Extractor",
