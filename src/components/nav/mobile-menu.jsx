@@ -11,8 +11,12 @@ export default function MobileMenu({ onClose }) {
       <div className="fixed inset-0 z-50 bg-foreground/20 backdrop-blur-sm" />
       <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full max-w-sm overflow-y-auto border-l border-border bg-background px-6 py-5">
         <div className="flex items-center justify-between">
-          <Link to="/" className="display text-lg leading-none" onClick={onClose}>
-            Phillip
+          <Link
+            to="/"
+            className="display font-amsterdam text-lg leading-none"
+            onClick={onClose}
+          >
+            Phillip Chapita
           </Link>
           <button
             type="button"
@@ -28,7 +32,7 @@ export default function MobileMenu({ onClose }) {
           <Link
             to="/"
             onClick={onClose}
-            className="border-b border-border py-3.5 text-base text-foreground transition-colors hover:text-highlight"
+            className="font-amsterdam border-b border-border py-3.5 text-base text-foreground transition-colors hover:text-highlight"
           >
             Home
           </Link>

@@ -43,6 +43,14 @@
   src: url("/fonts/Inter-Variable.woff2") format("woff2-variations");
 }
 
+@font-face {
+  font-family: "Amsterdam";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Amsterdam Four_ttf 400.woff2") format("woff2");
+}
+
 /*
  * Metric-matched system fallbacks. The size-adjust and metric-override values are
  * derived from the real tables (average advance width, typo ascent/descent) of both
@@ -130,6 +138,7 @@
   --color-faint: var(--faint);
   --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Newsreader", "Newsreader Fallback", ui-serif, Georgia, serif;
+  --font-amsterdam: "Amsterdam", cursive;
 }
 
 :root {

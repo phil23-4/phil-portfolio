@@ -28,10 +28,10 @@ export default function Header({ variant = "home" }) {
       <div className="shell flex h-16 items-center justify-between gap-4">
         <Link
           to="/"
-          className="display text-lg leading-none"
+          className="display font-amsterdam text-lg leading-none"
           aria-label="Phillip Chapita, home"
         >
-          Phillip
+          Phillip Chapita
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-6">
