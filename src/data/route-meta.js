@@ -24,12 +24,20 @@ export const PROJECT_META = {
     imageWidth: "1351",
     imageHeight: "686",
   },
-  "ama-sunday-farmers-market": {
-    title: "AMA Sunday Farmers Market — Case Study | Phillip Francis Chapita",
+  "gamblers-hotline-zimbabwe": {
+    title: "Gamblers Hotline Zimbabwe — Support Platform Case Study | Phillip Francis Chapita",
     description:
-      "A centralized, responsive web platform that connects farmers and buyers directly, with vendor registration and a dynamic gallery for seasonal produce.",
-    image: "amasunday",
-    imageWidth: "1341",
-    imageHeight: "697",
+      "An accessible React and TypeScript support platform with crisis-navigation tools, self-help resources, appointment interfaces and a LocalStorage-backed admin CMS.",
+    image: "gambleshotlinezimbabwe",
+    imageWidth: "3380",
+    imageHeight: "1848",
+  },
+  "financial-pipeline": {
+    title: "Financial Pipeline Extractor — Data Engineering Case Study | Phillip Francis Chapita",
+    description:
+      "A Python financial-document ingestion pipeline for PDF and HTML/XBRL filings, with metadata extraction, Pydantic validation and SurrealDB graph persistence.",
+    image: "preview",
+    imageWidth: "1200",
+    imageHeight: "630",
   },
 };

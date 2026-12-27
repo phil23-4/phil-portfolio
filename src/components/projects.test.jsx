@@ -11,20 +11,32 @@ describe("Projects", () => {
       </RouterProvider>
     );
 
-    expect(screen.getAllByRole("article")).toHaveLength(2);
+    expect(screen.getAllByRole("article")).toHaveLength(3);
 
     expect(
       screen.getByRole("heading", { name: "Visit Zimbabwe" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "AMA Sunday Farmers Market" })
+      screen.getByRole("heading", { name: "Gamblers Hotline Zimbabwe" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Financial Pipeline Extractor" })
     ).toBeInTheDocument();
 
     expect(
       screen.getByRole("link", { name: "Visit Zimbabwe" })
     ).toHaveAttribute("href", "/projects/visit-zimbabwe");
     expect(
-      screen.getByRole("link", { name: "AMA Sunday Farmers Market" })
-    ).toHaveAttribute("href", "/projects/ama-sunday-farmers-market");
+      screen.getByRole("link", { name: "Gamblers Hotline Zimbabwe" })
+    ).toHaveAttribute("href", "/projects/gamblers-hotline-zimbabwe");
+    expect(
+      screen.getByRole("link", { name: "Financial Pipeline Extractor" })
+    ).toHaveAttribute("href", "/projects/financial-pipeline");
+
+    expect(
+      screen.getByRole("img", {
+        name: "Preview of the Gamblers Hotline Zimbabwe support platform",
+      })
+    ).toHaveAttribute("loading", "lazy");
   });
 });

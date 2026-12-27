@@ -1,4 +1,4 @@
-import amasunday from "../assets/images/amasunday.webp";
+import gamblershotline from "../assets/images/gambleshotlinezimbabwe.webp";
 import vision from "../assets/images/visitzim-live.webp";
 
 export const projects = [
@@ -90,48 +90,106 @@ export const projects = [
     ],
   },
   {
-    slug: "ama-sunday-farmers-market",
-    title: "AMA Sunday Farmers Market",
+    slug: "gamblers-hotline-zimbabwe",
+    title: "Gamblers Hotline Zimbabwe",
     category: "Front-end",
     summary:
-      "A centralized, responsive web platform that connects farmers and buyers directly, with vendor registration and a dynamic gallery for seasonal produce.",
-    link: "https://ama-sundays-market.vercel.app/",
+      "An accessible React and TypeScript support platform for people affected by problem gambling in Zimbabwe, with crisis-navigation tools, self-help resources, appointment interfaces and a LocalStorage-backed admin CMS.",
+    link: "https://www.gamblershotlinezimbabwe.co.zw/",
     linkLabel: "Visit the live site",
-    image: amasunday,
-    imageAlt: "Preview of the AMA Sunday Farmers Market website",
+    image: gamblershotline,
+    imageAlt: "Preview of the Gamblers Hotline Zimbabwe support platform",
     featured: false,
-    credit: "Built for AMA Sunday Farmers Market",
-    stats: [
-      {
-        value: "70",
-        label: "farmers onboarded before launch",
-      },
-      {
-        value: "50%",
-        label: "faster vendor registration",
-      },
-    ],
-    comparison: {
-      before: {
-        title: "Fragmented vendor coordination",
-        body:
-          "Farmers and buyers relied on decentralized communication and manual registration.",
-      },
-      after: {
-        title: "One responsive marketplace",
-        body:
-          "A central platform brings vendor registration and seasonal produce discovery into one experience.",
-      },
-    },
+    credit: "Personal support-platform project",
     problem: {
       intro:
-        "Local agricultural markets in Harare struggled with fragmented communication and decentralized vendor management, making it difficult for buyers and farmers to connect.",
+        "People affected by problem gambling need confidential, accessible pathways to crisis support, educational resources and professional help. The project brings those pathways into one responsive web experience.",
       points: [],
     },
-    steps: [],
+    steps: [
+      {
+        title: "Build the public support experience",
+        body: "Created a responsive React and TypeScript interface with routing, crisis-navigation tools, self-assessment, educational resources, FAQs and professional-help directories.",
+      },
+      {
+        title: "Add appointment and recovery workflows",
+        body: "Built appointment, self-exclusion, peer-support and recovery-content interfaces to guide visitors through different support pathways.",
+      },
+      {
+        title: "Create a content-management interface",
+        body: "Added an authenticated administrative dashboard for managing resources and categories, with LocalStorage persistence and JSON import/export.",
+      },
+      {
+        title: "Prioritize safety and accessibility",
+        body: "Included emergency exit behavior, keyboard-friendly navigation, responsive layouts and accessibility-focused pages and controls.",
+      },
+    ],
     outcome:
-      "Successfully onboarded 70 local farmers prior to launch and reduced vendor registration time by 50%.",
-    tools: ["HTML", "React", "Tailwind CSS", "Next.js"],
+      "The platform presents a cohesive, responsive support experience with accessible resources, support pathways and an administrative interface for managing content.",
+    tools: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "React Router",
+      "shadcn/ui",
+      "Context API",
+      "LocalStorage",
+      "Vercel Analytics",
+    ],
+  },
+  {
+    slug: "financial-pipeline",
+    title: "Financial Pipeline Extractor",
+    category: "Data engineering",
+    summary:
+      "A Python ingestion pipeline for financial filings that extracts PDF and HTML/XBRL content, validates filing records and persists companies and filing relationships into SurrealDB.",
+    link: "https://github.com/phil23-4/financial-pipeline",
+    linkLabel: "View source",
+    featured: false,
+    credit: "Personal financial-document ingestion project",
+    problem: {
+      intro:
+        "Financial filings arrive in inconsistent PDF and HTML formats, making it difficult to extract reliable text, tables and metadata for downstream analysis.",
+      points: [],
+    },
+    steps: [
+      {
+        title: "Ingest PDF and HTML filings",
+        body: "Built a CLI-driven ingestion flow that detects document types, extracts native PDF text and tables, and falls back to OCR for scanned documents.",
+      },
+      {
+        title: "Normalize filing metadata",
+        body: "Extracted and normalized company names, filing dates, form types, exchanges and CIK values across PDF and Inline XBRL sources.",
+      },
+      {
+        title: "Validate and persist records",
+        body: "Validated extracted records with Pydantic before writing filing data and company-to-filing graph relationships to SurrealDB.",
+      },
+      {
+        title: "Add resilient database operations",
+        body: "Added retry-aware database calls, connection pooling, stale-record cleanup and batch retry behavior for incomplete or failed writes.",
+      },
+      {
+        title: "Automate and test ingestion workflows",
+        body: "Added CLI commands for local folders, SEC-style HTML directories, CSV references and single-file ingestion, supported by pytest coverage.",
+      },
+    ],
+    outcome:
+      "A reusable Python package that converts financial filings into validated, structured records and graph relationships for analysis.",
+    tools: [
+      "Python",
+      "Pydantic",
+      "PDFPlumber",
+      "PyPDF",
+      "Tesseract OCR",
+      "BeautifulSoup",
+      "SurrealDB",
+      "SurrealQL",
+      "Click",
+      "Loguru",
+      "pytest",
+    ],
   },
 ];
 
