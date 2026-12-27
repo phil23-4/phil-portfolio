@@ -1,29 +1,30 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { RouterProvider } from "../router";
 import Projects from "./projects";
 
 describe("Projects", () => {
-  it("shows the featured project and links to its website", () => {
-    render(<Projects />);
+  it("lists every project and links each to its case study", () => {
+    render(
+      <RouterProvider>
+        <Projects />
+      </RouterProvider>
+    );
 
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+
+    expect(
+      screen.getByRole("heading", { name: "Visit Zimbabwe" })
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "AMA Sunday Farmers Market" })
     ).toBeInTheDocument();
-    expect(screen.getByRole("article")).toBeInTheDocument();
+
     expect(
-      screen.getByRole("img", {
-        name: "Preview of the AMA Sunday Farmers Market website",
-      })
-    ).toHaveClass("aspect-[16/9]");
-    expect(screen.getByRole("link", { name: /visit website/i })).toHaveAttribute(
-      "href",
-      "https://ama-sundays-market.vercel.app/"
-    );
-    expect(screen.getByText("The Challenge:", { exact: true })).toBeInTheDocument();
-    expect(screen.getByText("The Solution:", { exact: true })).toBeInTheDocument();
-    expect(screen.getByText("The Result:", { exact: true })).toBeInTheDocument();
+      screen.getByRole("link", { name: "Visit Zimbabwe" })
+    ).toHaveAttribute("href", "/projects/visit-zimbabwe");
     expect(
-      screen.getByText(/Successfully onboarded 70 local farmers/)
-    ).toBeInTheDocument();
+      screen.getByRole("link", { name: "AMA Sunday Farmers Market" })
+    ).toHaveAttribute("href", "/projects/ama-sunday-farmers-market");
   });
 });

@@ -6,45 +6,63 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { RouterProvider } from "../../router";
 import Header from "./header";
 
-describe("Header theme toggle", () => {
-  afterEach(cleanup);
+function renderHeader(props) {
+  return render(
+    <RouterProvider>
+      <Header {...props} />
+    </RouterProvider>
+  );
+}
 
-  it("toggles the page theme and persists the selection", async () => {
+describe("Header", () => {
+  afterEach(() => {
+    cleanup();
     window.localStorage.clear();
     document.documentElement.classList.remove("dark");
-    render(<Header />);
+  });
 
-    const themeButtons = screen.getAllByRole("button", {
-      name: "Switch to dark mode",
-    });
+  it("toggles the page theme and persists the selection", async () => {
+    renderHeader();
 
-    expect(themeButtons[0]).toHaveAttribute("aria-pressed", "false");
-    fireEvent.click(themeButtons[0]);
+    const toggle = screen.getByRole("button", { name: "Switch to dark mode" });
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+
+    fireEvent.click(toggle);
+
     expect(
-      await screen.findAllByRole("button", { name: "Switch to light mode" })
-    ).toHaveLength(2);
+      screen.getByRole("button", { name: "Switch to light mode" })
+    ).toHaveAttribute("aria-pressed", "true");
     await waitFor(() => {
       expect(document.documentElement).toHaveClass("dark");
       expect(window.localStorage.getItem("theme")).toBe("dark");
     });
-
   });
 
   it("loads the mobile menu on demand and closes it after navigation", async () => {
-    render(<Header />);
+    renderHeader();
 
     fireEvent.click(screen.getByRole("button", { name: "Open main menu" }));
-    const portfolioLink = await screen.findByRole("link", { name: "Portfolio" });
+    const homeLink = await screen.findByRole("link", { name: "Home" });
 
-    expect(portfolioLink).toHaveAttribute("href", "#projects");
-    fireEvent.click(portfolioLink);
+    expect(homeLink).toHaveAttribute("href", "/");
+    fireEvent.click(homeLink);
 
     await waitFor(() => {
       expect(
-        screen.queryByRole("link", { name: "Portfolio" })
+        screen.queryByRole("link", { name: "Home" })
       ).not.toBeInTheDocument();
     });
+  });
+
+  it("links back to the project list in the project variant", () => {
+    renderHeader({ variant: "project" });
+
+    expect(screen.getByRole("link", { name: /all projects/i })).toHaveAttribute(
+      "href",
+      "/"
+    );
   });
 });

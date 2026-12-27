@@ -3,65 +3,45 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Contact from "./contact";
 
-const formspree = vi.hoisted(() => ({
-  state: {},
-  submit: vi.fn(),
-}));
+describe("Contact", () => {
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
 
-vi.mock("@formspree/react", () => ({
-  useForm: () => [formspree.state, formspree.submit],
-}));
-
-describe("Contact form", () => {
-  it("shows the updated contact details and inquiry copy", () => {
-    formspree.state = {
-      submitting: false,
-      succeeded: false,
-      errors: null,
-    };
+  it("shows the contact details and the message form", () => {
     render(<Contact />);
 
     expect(
-      screen.getByText(/If you have an inquiry regarding a web development project/)
+      screen.getByRole("heading", { name: "Contact" })
     ).toBeInTheDocument();
-    expect(screen.getByText("Shanghai, China")).toBeInTheDocument();
+    expect(screen.getByText("Let's talk.")).toBeInTheDocument();
+    expect(screen.getByText("Open to full-time roles")).toBeInTheDocument();
     expect(
-      screen.getByText(/open to full-time software engineering and data science/)
+      screen.getByRole("link", { name: "info@phillipchapita.com" })
+    ).toHaveAttribute("href", "mailto:info@phillipchapita.com");
+
+    expect(
+      screen.getByRole("form", { name: "Contact form" })
     ).toBeInTheDocument();
-    expect(screen.getByRole("form", { name: "Contact form" })).toHaveClass(
-      "order-1",
-      "lg:order-2",
-      "sm:p-7",
-      "dark:bg-slate-800"
-    );
-    expect(screen.getByRole("heading", { name: "Send a message" })).toBeVisible();
-    expect(screen.getByLabelText("Email")).toHaveClass(
-      "dark:bg-slate-900",
-      "focus:border-emerald-700"
-    );
-    expect(screen.getByRole("button", { name: "Send message" })).toHaveClass(
-      "w-full",
-      "focus-visible:outline"
-    );
+    expect(screen.getByLabelText("Name")).toBeRequired();
+    expect(screen.getByLabelText("Email")).toHaveAttribute("type", "email");
+    expect(screen.getByLabelText("Message")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Send message" })
+    ).not.toBeDisabled();
   });
 
-  afterEach(() => {
-    cleanup();
-    formspree.submit.mockReset();
-    formspree.state = {};
-  });
+  it("submits the message and confirms delivery", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
 
-  it("submits contact details and confirms successful delivery", async () => {
-    formspree.state = {
-      submitting: false,
-      succeeded: false,
-      errors: null,
-    };
-    const { rerender } = render(<Contact />);
+    render(<Contact />);
 
     fireEvent.change(screen.getByLabelText("Name"), {
       target: { value: "Alex Example" },
@@ -72,38 +52,28 @@ describe("Contact form", () => {
     fireEvent.change(screen.getByLabelText("Message"), {
       target: { value: "I'd like to discuss a project." },
     });
-    fireEvent.submit(screen.getByRole("form", { name: "Contact form" }));
 
-    formspree.state = {
-      submitting: false,
-      succeeded: true,
-      errors: null,
-    };
-    rerender(<Contact />);
+    fireEvent.submit(screen.getByRole("form", { name: "Contact form" }));
 
     expect(await screen.findByRole("status")).toHaveTextContent(
       "Thanks for your message. I'll get back to you soon."
     );
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][0]).toContain("formspree.io");
     expect(screen.getByLabelText("Name")).toHaveValue("");
     expect(screen.getByLabelText("Email")).toHaveValue("");
     expect(screen.getByLabelText("Message")).toHaveValue("");
-
-    fireEvent.click(
-      screen.getByRole("button", { name: "Dismiss success message" })
-    );
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
-  it("shows a clear error if Formspree rejects the message", async () => {
-    formspree.state = {
-      submitting: false,
-      succeeded: false,
-      errors: {
-        getFormErrors: () => [
-          { message: "Please verify the CAPTCHA and try again." },
-        ],
-      },
-    };
+  it("shows a clear error when the request is rejected", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: false,
+      json: async () => ({
+        errors: [{ message: "Please verify the CAPTCHA and try again." }],
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
     render(<Contact />);
 
     fireEvent.change(screen.getByLabelText("Name"), {
@@ -115,10 +85,16 @@ describe("Contact form", () => {
     fireEvent.change(screen.getByLabelText("Message"), {
       target: { value: "I'd like to discuss a project." },
     });
+
     fireEvent.submit(screen.getByRole("form", { name: "Contact form" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Please verify the CAPTCHA and try again."
     );
+    await waitFor(() => {
+      expect(screen.getByLabelText("Message")).toHaveValue(
+        "I'd like to discuss a project."
+      );
+    });
   });
 });
