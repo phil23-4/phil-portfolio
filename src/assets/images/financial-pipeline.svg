@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1351" height="686" viewBox="0 0 1351 686">
+  <rect width="1351" height="686" rx="24" fill="#f7f7f3"/>
+  <text x="96" y="112" fill="#1d1d1b" font-family="Arial, sans-serif" font-size="44" font-weight="700">Financial filing ingestion pipeline</text>
+  <text x="96" y="154" fill="#6b6b63" font-family="Arial, sans-serif" font-size="24">PDF and HTML/XBRL inputs become validated SurrealDB records</text>
+
+  <g fill="#ffffff" stroke="#d7d7cf" stroke-width="2">
+    <rect x="84" y="234" width="230" height="140" rx="18"/>
+    <rect x="401" y="234" width="230" height="140" rx="18"/>
+    <rect x="718" y="234" width="230" height="140" rx="18"/>
+    <rect x="1035" y="234" width="230" height="140" rx="18"/>
+  </g>
+
+  <g fill="#1d1d1b" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="199" y="292" font-size="28" font-weight="700">Sources</text>
+    <text x="516" y="292" font-size="28" font-weight="700">Extract</text>
+    <text x="833" y="292" font-size="28" font-weight="700">Validate</text>
+    <text x="1150" y="292" font-size="28" font-weight="700">Persist</text>
+  </g>
+
+  <g fill="#6b6b63" font-family="Arial, sans-serif" text-anchor="middle" font-size="20">
+    <text x="199" y="332">PDF, HTML, XBRL</text>
+    <text x="516" y="332">Text, tables, OCR</text>
+    <text x="833" y="332">Pydantic schema</text>
+    <text x="1150" y="332">SurrealDB graph</text>
+  </g>
+
+  <g fill="none" stroke="#4a725f" stroke-width="5" stroke-linecap="round">
+    <path d="M314 304H401"/>
+    <path d="M631 304H718"/>
+    <path d="M948 304H1035"/>
+  </g>
+  <g fill="#4a725f">
+    <path d="M401 304l-18-12v24z"/>
+    <path d="M718 304l-18-12v24z"/>
+    <path d="M1035 304l-18-12v24z"/>
+  </g>
+
+  <g fill="#ffffff" stroke="#d7d7cf" stroke-width="2">
+    <rect x="401" y="456" width="547" height="120" rx="18"/>
+  </g>
+  <text x="674" y="506" fill="#1d1d1b" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="middle">Operational safeguards</text>
+  <text x="674" y="546" fill="#6b6b63" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">Retries · connection pooling · stale-record cleanup · pytest</text>
+</svg>

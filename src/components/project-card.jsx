@@ -11,9 +11,35 @@ function siteLabel(url) {
 }
 
 export default function ProjectCard({ project }) {
-  const { slug, title, category, summary, outcome, link, tools, image, imageAlt } =
-    project;
+  const {
+    slug,
+    title,
+    category,
+    summary,
+    outcome,
+    liveLink,
+    liveLinkLabel,
+    sourceLink,
+    sourceLinkLabel,
+    tools,
+    image,
+    imageAlt,
+    imageWidth,
+    imageHeight,
+  } = project;
   const href = `/projects/${slug}`;
+  const externalLinks = [
+    liveLink && {
+      href: liveLink,
+      label: liveLinkLabel || "Visit the live site",
+      type: "live",
+    },
+    sourceLink && {
+      href: sourceLink,
+      label: sourceLinkLabel || "View source",
+      type: "source",
+    },
+  ].filter(Boolean);
 
   return (
     <article className="group grid gap-x-10 gap-y-3 border-t border-border py-10 first:border-t-0 first:pt-0 sm:grid-cols-[10rem_1fr]">
@@ -26,6 +52,12 @@ export default function ProjectCard({ project }) {
           <Link
             to={href}
             className="transition-colors duration-200 group-hover:text-highlight"
+            onClick={() =>
+              track("Case Study Link Clicked", {
+                project: slug,
+                location: "card",
+              })
+            }
           >
             {title}
           </Link>
@@ -38,8 +70,8 @@ export default function ProjectCard({ project }) {
             <img
               src={image}
               alt={imageAlt}
-              width={1351}
-              height={686}
+              width={imageWidth}
+              height={imageHeight}
               loading="lazy"
               decoding="async"
               className="aspect-[2/1] w-full object-cover object-top transition-transform duration-700 group-hover/thumb:scale-[1.02]"
@@ -67,6 +99,12 @@ export default function ProjectCard({ project }) {
           <Link
             to={href}
             className="link-underline inline-flex items-center gap-1.5 text-sm"
+            onClick={() =>
+              track("Case Study Link Clicked", {
+                project: slug,
+                location: "card",
+              })
+            }
           >
             Read the full story
             <span
@@ -77,19 +115,24 @@ export default function ProjectCard({ project }) {
             </span>
           </Link>
 
-          {link && (
+          {externalLinks.map((externalLink) => (
             <a
-              href={link}
+              key={externalLink.type}
+              href={externalLink.href}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-faint transition-colors hover:text-foreground"
               onClick={() =>
-                track("Project Link Clicked", { project: slug, location: "card" })
+                track("Project Link Clicked", {
+                  project: slug,
+                  location: "card",
+                  link_type: externalLink.type,
+                })
               }
             >
-              {siteLabel(link)}
+              {externalLink.label} ({siteLabel(externalLink.href)})
             </a>
-          )}
+          ))}
         </div>
       </div>
     </article>
@@ -103,9 +146,14 @@ ProjectCard.propTypes = {
     category: PropTypes.string.isRequired,
     summary: PropTypes.string.isRequired,
     outcome: PropTypes.string,
-    link: PropTypes.string,
+    liveLink: PropTypes.string,
+    liveLinkLabel: PropTypes.string,
+    sourceLink: PropTypes.string,
+    sourceLinkLabel: PropTypes.string,
     image: PropTypes.string,
     imageAlt: PropTypes.string,
+    imageWidth: PropTypes.number,
+    imageHeight: PropTypes.number,
     tools: PropTypes.arrayOf(PropTypes.string).isRequired,
   }).isRequired,
 };

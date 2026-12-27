@@ -39,6 +39,7 @@ export default function Contact() {
     } catch (error) {
       setErrorMessage(error.message);
       setStatus("error");
+      track("Contact Form Failed");
     }
   }
 
@@ -65,6 +66,7 @@ export default function Contact() {
           <a
             className="link-underline mt-6 inline-block text-lg sm:text-xl"
             href="mailto:info@phillipchapita.com"
+            onClick={() => track("Contact Email Clicked")}
           >
             info@phillipchapita.com
           </a>

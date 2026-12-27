@@ -11,7 +11,7 @@ function setAttribute(selector, attribute, value) {
  * so crawlers and link unfurlers see them without running JavaScript; this hook
  * covers client-side navigation between those routes.
  */
-export function useDocumentMeta({ title, description, url }) {
+export function useDocumentMeta({ title, description, url, schema }) {
   useEffect(() => {
     if (!title) return;
 
@@ -24,5 +24,18 @@ export function useDocumentMeta({ title, description, url }) {
     setAttribute('meta[name="twitter:title"]', "content", title);
     setAttribute('meta[name="twitter:description"]', "content", description);
     setAttribute('link[rel="canonical"]', "href", url);
-  }, [title, description, url]);
+
+    let schemaElement = document.head.querySelector("#route-schema");
+    if (schema) {
+      if (!schemaElement) {
+        schemaElement = document.createElement("script");
+        schemaElement.id = "route-schema";
+        schemaElement.type = "application/ld+json";
+        document.head.append(schemaElement);
+      }
+      schemaElement.textContent = JSON.stringify(schema);
+    } else {
+      schemaElement?.remove();
+    }
+  }, [title, description, url, schema]);
 }

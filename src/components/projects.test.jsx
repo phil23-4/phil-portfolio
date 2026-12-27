@@ -38,5 +38,20 @@ describe("Projects", () => {
         name: "Preview of the Gamblers Hotline Zimbabwe support platform",
       })
     ).toHaveAttribute("loading", "lazy");
+    expect(
+      screen.getByRole("img", {
+        name: "Preview of the Gamblers Hotline Zimbabwe support platform",
+      })
+    ).toHaveAttribute("width", "3380");
+    expect(
+      screen.getByRole("img", {
+        name: "Preview of the Gamblers Hotline Zimbabwe support platform",
+      })
+    ).toHaveAttribute("height", "1848");
+    expect(
+      screen.getByRole("img", {
+        name: "Architecture diagram for the Financial Pipeline Extractor",
+      })
+    ).toHaveAttribute("width", "1351");
   });
 });

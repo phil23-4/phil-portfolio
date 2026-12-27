@@ -17,27 +17,72 @@ export const HOME_META = {
 
 export const PROJECT_META = {
   "visit-zimbabwe": {
+    name: "Visit Zimbabwe",
     title: "Visit Zimbabwe — Tourism Platform Case Study | Phillip Francis Chapita",
     description:
       "A full-stack Zimbabwe tourism platform with a Next.js traveller-facing application, a separate administrative interface and a Node.js/Express REST API backed by MongoDB.",
-    image: "vision",
+    image: "visitzim-live",
     imageWidth: "1351",
     imageHeight: "686",
+    schemaType: "SoftwareApplication",
+    applicationUrl: "https://zim-tourism.vercel.app/",
+    applicationCategory: "Travel",
+    programmingLanguage: ["JavaScript", "Node.js", "Next.js"],
   },
   "gamblers-hotline-zimbabwe": {
+    name: "Gamblers Hotline Zimbabwe",
     title: "Gamblers Hotline Zimbabwe — Support Platform Case Study | Phillip Francis Chapita",
     description:
-      "An accessible React and TypeScript support platform with crisis-navigation tools, self-help resources, appointment interfaces and a LocalStorage-backed admin CMS.",
+      "A working React and TypeScript prototype created for Cedric Ndoro to demonstrate a confidential, accessible support platform for people affected by problem gambling in Zimbabwe.",
     image: "gambleshotlinezimbabwe",
     imageWidth: "3380",
     imageHeight: "1848",
+    schemaType: "SoftwareApplication",
+    applicationUrl: "https://www.gamblershotlinezimbabwe.co.zw/",
+    applicationCategory: "Health and wellness",
+    programmingLanguage: ["TypeScript", "React"],
   },
   "financial-pipeline": {
+    name: "Financial Pipeline Extractor",
     title: "Financial Pipeline Extractor — Data Engineering Case Study | Phillip Francis Chapita",
     description:
       "A Python financial-document ingestion pipeline for PDF and HTML/XBRL filings, with metadata extraction, Pydantic validation and SurrealDB graph persistence.",
     image: "preview",
     imageWidth: "1200",
     imageHeight: "630",
+    schemaType: "SoftwareSourceCode",
+    codeRepository: "https://github.com/phil23-4/financial-pipeline",
+    programmingLanguage: "Python",
   },
 };
+
+export function getProjectSchema(meta, url, image) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": meta.schemaType,
+    name: meta.name,
+    description: meta.description,
+    url,
+    image,
+    author: {
+      "@type": "Person",
+      name: "Phillip Francis Chapita",
+      url: SITE_URL,
+    },
+  };
+
+  if (meta.applicationUrl) {
+    schema.installUrl = meta.applicationUrl;
+  }
+  if (meta.codeRepository) {
+    schema.codeRepository = meta.codeRepository;
+  }
+  if (meta.applicationCategory) {
+    schema.applicationCategory = meta.applicationCategory;
+  }
+  if (meta.programmingLanguage) {
+    schema.programmingLanguage = meta.programmingLanguage;
+  }
+
+  return schema;
+}

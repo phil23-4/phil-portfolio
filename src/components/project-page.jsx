@@ -1,8 +1,9 @@
 import PropTypes from "prop-types";
 import { track } from "@vercel/analytics";
 import { Link } from "../router";
+import { getProjectNavigation } from "../data/projects";
 
-function BrowserFrame({ image, imageAlt }) {
+function BrowserFrame({ image, imageAlt, imageWidth, imageHeight }) {
   return (
     <div className="mt-14 overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:mt-16">
       <div className="flex h-11 items-center gap-2 border-b border-border px-4">
@@ -14,8 +15,8 @@ function BrowserFrame({ image, imageAlt }) {
       <img
         src={image}
         alt={imageAlt}
-        width={1351}
-        height={686}
+        width={imageWidth}
+        height={imageHeight}
         loading="lazy"
         decoding="async"
         className="w-full"
@@ -27,6 +28,8 @@ function BrowserFrame({ image, imageAlt }) {
 BrowserFrame.propTypes = {
   image: PropTypes.string.isRequired,
   imageAlt: PropTypes.string.isRequired,
+  imageWidth: PropTypes.number.isRequired,
+  imageHeight: PropTypes.number.isRequired,
 };
 
 export default function ProjectPage({ project }) {
@@ -35,11 +38,23 @@ export default function ProjectPage({ project }) {
     title,
     category,
     summary,
-    link,
-    linkLabel,
+    liveLink,
+    liveLinkLabel,
+    sourceLink,
+    sourceLinkLabel,
     image,
     imageAlt,
+    imageWidth,
+    imageHeight,
     credit,
+    role,
+    timeline,
+    constraints,
+    architecture,
+    keyDecisions,
+    challenges,
+    lessons,
+    metrics,
     stats,
     comparison,
     problem,
@@ -47,6 +62,7 @@ export default function ProjectPage({ project }) {
     outcome,
     tools,
   } = project;
+  const navigation = getProjectNavigation(slug);
 
   return (
     <article className="shell pt-16 pb-24 sm:pt-24">
@@ -68,21 +84,89 @@ export default function ProjectPage({ project }) {
         </p>
       )}
 
-      {link && (
-        <a
-          className="btn mt-8"
-          href={link}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() =>
-            track("Project Link Clicked", { project: slug, location: "case-study" })
-          }
-        >
-          {linkLabel || "Visit the live site"}
-        </a>
+      {(liveLink || sourceLink) && (
+        <div className="mt-8 flex flex-wrap gap-3">
+          {liveLink && (
+            <a
+              className="btn"
+              href={liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                track("Project Link Clicked", {
+                  project: slug,
+                  location: "case-study",
+                  link_type: "live",
+                })
+              }
+            >
+              {liveLinkLabel || "Visit the live site"}
+            </a>
+          )}
+          {sourceLink && (
+            <a
+              className="btn-outline"
+              href={sourceLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                track("Project Link Clicked", {
+                  project: slug,
+                  location: "case-study",
+                  link_type: "source",
+                })
+              }
+            >
+              {sourceLinkLabel || "View source"}
+            </a>
+          )}
+        </div>
       )}
 
-      {image && <BrowserFrame image={image} imageAlt={imageAlt} />}
+      {image && (
+        <BrowserFrame
+          image={image}
+          imageAlt={imageAlt}
+          imageWidth={imageWidth}
+          imageHeight={imageHeight}
+        />
+      )}
+
+      {(role || timeline || constraints?.length > 0) && (
+        <section aria-labelledby="project-details-title" className="mt-20 sm:mt-28">
+          <hr className="rule" />
+          <h2 id="project-details-title" className="label mt-16">
+            Project details
+          </h2>
+          <dl className="mt-10 grid gap-8 sm:grid-cols-2">
+            {role && (
+              <div>
+                <dt className="label">Role</dt>
+                <dd className="mt-3 text-lg text-foreground">{role}</dd>
+              </div>
+            )}
+            {timeline && (
+              <div>
+                <dt className="label">Timeline</dt>
+                <dd className="mt-3 text-lg text-foreground">{timeline}</dd>
+              </div>
+            )}
+          </dl>
+          {constraints?.length > 0 && (
+            <ul className="mt-8 flex max-w-3xl flex-col gap-3 text-muted-foreground">
+              {constraints.map((constraint) => (
+                <li key={constraint} className="flex gap-3">
+                  <span
+                    className="mt-3 size-1.5 shrink-0 rounded-full bg-faint"
+                    aria-hidden="true"
+                  />
+                  {constraint}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
 
       {stats?.length > 0 && (
         <dl className="mt-10 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
@@ -157,7 +241,103 @@ export default function ProjectPage({ project }) {
                         {point.solution}
                       </p>
                     )}
+
                   </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
+      {(architecture?.length > 0 || keyDecisions?.length > 0) && (
+        <section aria-labelledby="architecture-title" className="mt-20 sm:mt-28">
+          <hr className="rule" />
+          <h2 id="architecture-title" className="label mt-16">
+            Architecture &amp; decisions
+          </h2>
+
+          {architecture?.length > 0 && (
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              {architecture.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-xl border border-border bg-card p-6"
+                >
+                  <h3 className="display text-xl">{item.title}</h3>
+                  <p className="mt-3 leading-7 text-muted-foreground">
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {(challenges?.length > 0 || lessons?.length > 0) && (
+            <section aria-labelledby="takeaways-title" className="mt-20 sm:mt-28">
+              <hr className="rule" />
+              <h2 id="takeaways-title" className="label mt-16">
+                Challenges &amp; lessons
+              </h2>
+              <div className="mt-10 grid gap-8 sm:grid-cols-2">
+                {challenges?.length > 0 && (
+                  <div>
+                    <h3 className="display text-2xl">Challenges</h3>
+                    <ul className="mt-5 flex flex-col gap-3 text-muted-foreground">
+                      {challenges.map((challenge) => (
+                        <li key={challenge} className="flex gap-3">
+                          <span
+                            className="mt-3 size-1.5 shrink-0 rounded-full bg-faint"
+                            aria-hidden="true"
+                          />
+                          {challenge}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {lessons?.length > 0 && (
+                  <div>
+                    <h3 className="display text-2xl">Lessons</h3>
+                    <ul className="mt-5 flex flex-col gap-3 text-muted-foreground">
+                      {lessons.map((lesson) => (
+                        <li key={lesson} className="flex gap-3">
+                          <span
+                            className="mt-3 size-1.5 shrink-0 rounded-full bg-faint"
+                            aria-hidden="true"
+                          />
+                          {lesson}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {metrics?.length > 0 && (
+            <dl className="mt-20 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
+              {metrics.map((metric) => (
+                <div key={metric.label} className="bg-card px-6 py-8">
+                  <dt className="text-sm text-muted-foreground">{metric.label}</dt>
+                  <dd className="display mt-2 text-4xl text-foreground">
+                    {metric.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          {keyDecisions?.length > 0 && (
+            <ul className="mt-10 flex max-w-3xl flex-col gap-3 text-muted-foreground">
+              {keyDecisions.map((decision) => (
+                <li key={decision} className="flex gap-3">
+                  <span
+                    className="mt-3 size-1.5 shrink-0 rounded-full bg-faint"
+                    aria-hidden="true"
+                  />
+                  {decision}
                 </li>
               ))}
             </ul>
@@ -220,6 +400,40 @@ export default function ProjectPage({ project }) {
       )}
 
       <hr className="rule mt-20 sm:mt-28" />
+      <nav aria-label="Project navigation" className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        {navigation.previous ? (
+          <Link
+            to={`/projects/${navigation.previous.slug}`}
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            onClick={() =>
+              track("Related Project Clicked", {
+                project: slug,
+                related_project: navigation.previous.slug,
+                direction: "previous",
+              })
+            }
+          >
+            <span aria-hidden="true">&larr;</span> {navigation.previous.title}
+          </Link>
+        ) : (
+          <span />
+        )}
+        {navigation.next && (
+          <Link
+            to={`/projects/${navigation.next.slug}`}
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            onClick={() =>
+              track("Related Project Clicked", {
+                project: slug,
+                related_project: navigation.next.slug,
+                direction: "next",
+              })
+            }
+          >
+            {navigation.next.title} <span aria-hidden="true">&rarr;</span>
+          </Link>
+        )}
+      </nav>
       <Link
         to="/#projects"
         className="mt-10 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -236,11 +450,33 @@ ProjectPage.propTypes = {
     title: PropTypes.string.isRequired,
     category: PropTypes.string.isRequired,
     summary: PropTypes.string.isRequired,
-    link: PropTypes.string,
-    linkLabel: PropTypes.string,
+    liveLink: PropTypes.string,
+    liveLinkLabel: PropTypes.string,
+    sourceLink: PropTypes.string,
+    sourceLinkLabel: PropTypes.string,
     image: PropTypes.string,
     imageAlt: PropTypes.string,
+    imageWidth: PropTypes.number,
+    imageHeight: PropTypes.number,
     credit: PropTypes.string,
+    role: PropTypes.string,
+    timeline: PropTypes.string,
+    constraints: PropTypes.arrayOf(PropTypes.string),
+    architecture: PropTypes.arrayOf(
+      PropTypes.shape({
+        title: PropTypes.string.isRequired,
+        body: PropTypes.string.isRequired,
+      })
+    ),
+    keyDecisions: PropTypes.arrayOf(PropTypes.string),
+    challenges: PropTypes.arrayOf(PropTypes.string),
+    lessons: PropTypes.arrayOf(PropTypes.string),
+    metrics: PropTypes.arrayOf(
+      PropTypes.shape({
+        value: PropTypes.string.isRequired,
+        label: PropTypes.string.isRequired,
+      })
+    ),
     stats: PropTypes.arrayOf(
       PropTypes.shape({
         value: PropTypes.string.isRequired,

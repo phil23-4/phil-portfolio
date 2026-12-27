@@ -12,7 +12,12 @@ import DeferredAnalytics from "./components/deferred-analytics";
 import { RouterProvider } from "./router";
 import { useRouter } from "./router/context";
 import { getProject } from "./data/projects";
-import { HOME_META, PROJECT_META, SITE_URL } from "./data/route-meta";
+import {
+  HOME_META,
+  PROJECT_META,
+  SITE_URL,
+  getProjectSchema,
+} from "./data/route-meta";
 import { useDocumentMeta } from "./hooks/use-document-meta";
 
 function HomePage() {
@@ -49,18 +54,26 @@ function Routes() {
   const projectMatch = path.match(/^\/projects\/([^/]+)\/?$/);
   const project = projectMatch ? getProject(projectMatch[1]) : null;
   const meta = path === "/" ? HOME_META : project ? PROJECT_META[project.slug] : null;
+  const schema = project
+    ? getProjectSchema(
+        meta,
+        `${SITE_URL}/projects/${project.slug}`,
+        new URL(project.image, window.location.origin).href
+      )
+    : null;
 
   useDocumentMeta({
     title: meta?.title,
     description: meta?.description,
     url: project ? `${SITE_URL}/projects/${project.slug}` : `${SITE_URL}${path}`,
+    schema,
   });
 
   if (path === "/") {
     return (
       <>
         <Header variant="home" />
-        <main>
+        <main id="main-content">
           <HomePage />
         </main>
         <Footer />
@@ -72,7 +85,7 @@ function Routes() {
     return (
       <>
         <Header variant="project" />
-        <main>
+        <main id="main-content">
           <ProjectPage project={project} />
         </main>
         <Footer />
@@ -83,7 +96,7 @@ function Routes() {
   return (
     <>
       <Header variant="home" />
-      <main>
+      <main id="main-content">
         <NotFoundPage />
       </main>
       <Footer />
@@ -93,10 +106,18 @@ function Routes() {
 
 function App() {
   return (
-    <RouterProvider>
-      <Routes />
-      <DeferredAnalytics />
-    </RouterProvider>
+    <>
+      <a
+        href="#main-content"
+        className="sr-only fixed left-4 top-4 z-50 rounded-md bg-background px-4 py-3 text-foreground shadow focus:not-sr-only"
+      >
+        Skip to main content
+      </a>
+      <RouterProvider>
+        <Routes />
+        <DeferredAnalytics />
+      </RouterProvider>
+    </>
   );
 }
 

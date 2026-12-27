@@ -1,4 +1,5 @@
 import gamblershotline from "../assets/images/gambleshotlinezimbabwe.webp";
+import financialPipeline from "../assets/images/financial-pipeline.svg";
 import vision from "../assets/images/visitzim-live.webp";
 
 export const projects = [
@@ -8,12 +9,52 @@ export const projects = [
     category: "Full-stack",
     summary:
       "A full-stack Zimbabwe tourism platform with a Next.js traveller-facing application, a separate administrative interface and a Node.js/Express REST API backed by MongoDB.",
-    link: "https://zim-tourism.vercel.app/",
-    linkLabel: "Visit the live site",
+    liveLink: "https://zim-tourism.vercel.app/",
+    liveLinkLabel: "Visit the live site",
     image: vision,
     imageAlt: "Preview of the Visit Zimbabwe tourism app",
+    imageWidth: 1351,
+    imageHeight: 686,
     featured: true,
     credit: "Personal full-stack tourism platform",
+    role: "Full-stack developer",
+    timeline: "Personal project",
+    constraints: [
+      "Separate traveller-facing and administrative experiences",
+      "MongoDB-backed REST API",
+      "Docker and AWS staging preparation",
+    ],
+    architecture: [
+      {
+        title: "Next.js public client",
+        body: "Presents destinations, tours and trip-planning information.",
+      },
+      {
+        title: "Node.js and Express API",
+        body: "Provides validated application endpoints and centralized error handling.",
+      },
+      {
+        title: "MongoDB and Mongoose",
+        body: "Stores tourism content, users and application records.",
+      },
+      {
+        title: "Administrative interface",
+        body: "Uses the API to manage application data separately from the public client.",
+      },
+    ],
+    keyDecisions: [
+      "Separated public and administrative concerns while sharing a common API.",
+      "Used role-based access control to protect administrative capabilities.",
+      "Prepared infrastructure with CDK and GitHub Actions instead of claiming production deployment.",
+    ],
+    challenges: [
+      "Separating public and administrative workflows without duplicating API behavior.",
+      "Preparing staging infrastructure while preserving explicit production go/no-go gates.",
+    ],
+    lessons: [
+      "A shared API contract keeps public and administrative clients aligned.",
+      "Infrastructure readiness should be described separately from production deployment.",
+    ],
     problem: {
       intro:
         "Zimbabwe's tourism sector reached a milestone of 2.3 million arrivals in 2025, driven by strong regional traffic (roughly 75% from Africa), KAZA UniVisa access and high-end safari recovery. However, Q1 2026 saw a sharp seasonal and geopolitical dip, with revenues down 34% quarter-on-quarter to $251M and average hotel occupancy sliding from 53% to 38%. Beneath the headline numbers, the industry suffers from structural digital, financial and logistical weaknesses, many of which a well-built private platform can directly solve.",
@@ -94,13 +135,56 @@ export const projects = [
     title: "Gamblers Hotline Zimbabwe",
     category: "Front-end",
     summary:
-      "An accessible React and TypeScript support platform for people affected by problem gambling in Zimbabwe, with crisis-navigation tools, self-help resources, appointment interfaces and a LocalStorage-backed admin CMS.",
-    link: "https://www.gamblershotlinezimbabwe.co.zw/",
-    linkLabel: "Visit the live site",
+      "A working React and TypeScript prototype created for Cedric Ndoro to demonstrate a confidential, accessible support platform for people affected by problem gambling in Zimbabwe.",
+    liveLink: "https://www.gamblershotlinezimbabwe.co.zw/",
+    liveLinkLabel: "Visit the live site",
     image: gamblershotline,
     imageAlt: "Preview of the Gamblers Hotline Zimbabwe support platform",
+    imageWidth: 3380,
+    imageHeight: 1848,
     featured: false,
-    credit: "Personal support-platform project",
+    credit: "Working prototype for Cedric Ndoro",
+    role: "Front-end developer",
+    timeline: "Client prototype",
+    constraints: [
+      "Confidential and anonymous support pathways",
+      "Accessible, responsive experiences across device sizes",
+      "Content management without a backend service",
+      "Prototype planned for launch after approval and funding",
+    ],
+    architecture: [
+      {
+        title: "React and TypeScript application",
+        body: "Uses routed pages and reusable components for public support workflows.",
+      },
+      {
+        title: "Context-based state",
+        body: "Coordinates administrative authentication and resource management.",
+      },
+      {
+        title: "LocalStorage persistence",
+        body: "Stores CMS resources and categories in the browser.",
+      },
+      {
+        title: "Safety-focused UI",
+        body: "Provides emergency exit behavior and clear crisis-navigation pathways.",
+      },
+    ],
+    keyDecisions: [
+      "Kept the public experience anonymous and removed the need for account creation.",
+      "Used a LocalStorage-backed CMS to keep the project lightweight and deployable.",
+      "Prioritized emergency exit, responsive layout and accessibility-focused interactions.",
+      "Kept the implementation explicitly positioned as a prototype pending approval and funding.",
+    ],
+    challenges: [
+      "Keeping support pathways anonymous while presenting professional-help options.",
+      "Providing CMS functionality without adding a backend service.",
+    ],
+    lessons: [
+      "Safety and accessibility are product requirements, not optional polish.",
+      "LocalStorage is useful for a lightweight prototype but not a durable multi-user backend.",
+      "Prototype scope should clearly distinguish working UX from a production launch.",
+    ],
     problem: {
       intro:
         "People affected by problem gambling need confidential, accessible pathways to crisis support, educational resources and professional help. The project brings those pathways into one responsive web experience.",
@@ -125,7 +209,7 @@ export const projects = [
       },
     ],
     outcome:
-      "The platform presents a cohesive, responsive support experience with accessible resources, support pathways and an administrative interface for managing content.",
+      "Delivered a cohesive, responsive working prototype with support pathways, accessible resources and a content-management interface for Cedric Ndoro's planned launch after the relevant approval and funding.",
     tools: [
       "React",
       "TypeScript",
@@ -144,10 +228,52 @@ export const projects = [
     category: "Data engineering",
     summary:
       "A Python ingestion pipeline for financial filings that extracts PDF and HTML/XBRL content, validates filing records and persists companies and filing relationships into SurrealDB.",
-    link: "https://github.com/phil23-4/financial-pipeline",
-    linkLabel: "View source",
+    sourceLink: "https://github.com/phil23-4/financial-pipeline",
+    sourceLinkLabel: "View source",
+    image: financialPipeline,
+    imageAlt: "Architecture diagram for the Financial Pipeline Extractor",
+    imageWidth: 1351,
+    imageHeight: 686,
     featured: false,
     credit: "Personal financial-document ingestion project",
+    role: "Python data engineer",
+    timeline: "Personal project",
+    constraints: [
+      "Local PDF and HTML/XBRL inputs",
+      "OCR fallback for scanned documents",
+      "Validated persistence to SurrealDB",
+    ],
+    architecture: [
+      {
+        title: "CLI and source detection",
+        body: "Accepts local folders, SEC-style HTML directories, CSV references and single files.",
+      },
+      {
+        title: "Parser layer",
+        body: "Extracts PDF text, tables and metadata, with OCR fallback and BeautifulSoup/XBRL parsing.",
+      },
+      {
+        title: "Pydantic validation",
+        body: "Normalizes filing metadata before database writes.",
+      },
+      {
+        title: "SurrealDB persistence",
+        body: "Creates company and filing records plus graph relationships.",
+      },
+    ],
+    keyDecisions: [
+      "Used a common normalized schema for PDF and HTML/XBRL inputs.",
+      "Applied retries, connection pooling and stale-record cleanup to database operations.",
+      "Kept caller-provided metadata authoritative during extraction.",
+    ],
+    challenges: [
+      "Handling inconsistent metadata and layouts across PDF and HTML filings.",
+      "Recovering from OCR failures and partial database writes.",
+    ],
+    lessons: [
+      "Normalize source-specific fields before Pydantic validation.",
+      "Retries and stale-record cleanup are essential for repeatable ingestion.",
+    ],
     problem: {
       intro:
         "Financial filings arrive in inconsistent PDF and HTML formats, making it difficult to extract reliable text, tables and metadata for downstream analysis.",
@@ -195,4 +321,13 @@ export const projects = [
 
 export function getProject(slug) {
   return projects.find((project) => project.slug === slug);
+}
+
+export function getProjectNavigation(slug) {
+  const index = projects.findIndex((project) => project.slug === slug);
+
+  return {
+    previous: index > 0 ? projects[index - 1] : null,
+    next: index >= 0 && index < projects.length - 1 ? projects[index + 1] : null,
+  };
 }

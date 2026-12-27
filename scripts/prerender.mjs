@@ -13,7 +13,11 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PROJECT_META, SITE_URL } from "../src/data/route-meta.js";
+import {
+  PROJECT_META,
+  SITE_URL,
+  getProjectSchema,
+} from "../src/data/route-meta.js";
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
 
@@ -73,6 +77,11 @@ for (const [slug, meta] of Object.entries(PROJECT_META)) {
   html = setAttribute(html, '<meta name="twitter:description"', "content", meta.description);
   html = setAttribute(html, '<meta name="twitter:image"', "content", image);
   html = setAttribute(html, '<link rel="canonical"', "href", url);
+  const schema = getProjectSchema(meta, url, image);
+  html = html.replace(
+    "</head>",
+    `<script id="route-schema" type="application/ld+json">${JSON.stringify(schema)}</script>\n</head>`
+  );
 
   const target = join(dist, "projects", slug);
   await mkdir(target, { recursive: true });
