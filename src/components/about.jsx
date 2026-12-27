@@ -14,9 +14,9 @@ export default function About() {
       </h2>
 
       <p className="display mt-8 max-w-3xl text-2xl leading-[1.35] sm:text-3xl">
-        I sit comfortably between two worlds. As a data analyst I learned to ask
-        the right question and answer it with rigour. As a software developer I
-        learned to turn those answers into reliable tools people use every day.
+        I combine applied statistics with full-stack engineering, using data to
+        understand problems and software to turn those answers into reliable,
+        usable products.
       </p>
     </Reveal>
   );

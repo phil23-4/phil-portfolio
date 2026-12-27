@@ -20,9 +20,8 @@ export default function Hero() {
       </h1>
 
       <p className="rise mt-8 max-w-2xl text-lg leading-8 text-muted-foreground [animation-delay:160ms] sm:text-xl">
-        Four years across analytics and engineering, grounded in a master&rsquo;s
-        in applied statistics and a bachelor&rsquo;s in computer science and
-        technology.
+        I combine applied statistics with full-stack engineering to build
+        reliable data products and web applications.
       </p>
 
       <div className="rise mt-10 flex flex-wrap gap-3 [animation-delay:240ms]">

@@ -19,7 +19,7 @@ export const PROJECT_META = {
   "visit-zimbabwe": {
     title: "Visit Zimbabwe — Tourism Platform Case Study | Phillip Francis Chapita",
     description:
-      "A tourism app for discovering Zimbabwe's destinations and experiences, with an API backend, a public-facing client and an admin panel.",
+      "A full-stack Zimbabwe tourism platform with a Next.js traveller-facing application, a separate administrative interface and a Node.js/Express REST API backed by MongoDB.",
     image: "vision",
     imageWidth: "1351",
     imageHeight: "686",

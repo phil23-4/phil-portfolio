@@ -7,13 +7,13 @@ export const projects = [
     title: "Visit Zimbabwe",
     category: "Full-stack",
     summary:
-      "I built a tourism app for discovering Zimbabwe's destinations and experiences, with an API backend, a public-facing client and an admin panel.",
+      "A full-stack Zimbabwe tourism platform with a Next.js traveller-facing application, a separate administrative interface and a Node.js/Express REST API backed by MongoDB.",
     link: "https://zim-tourism.vercel.app/",
     linkLabel: "Visit the live site",
     image: vision,
     imageAlt: "Preview of the Visit Zimbabwe tourism app",
     featured: true,
-    credit: "Built for Zimbabwe's tourism sector",
+    credit: "Personal full-stack tourism platform",
     problem: {
       intro:
         "Zimbabwe's tourism sector reached a milestone of 2.3 million arrivals in 2025, driven by strong regional traffic (roughly 75% from Africa), KAZA UniVisa access and high-end safari recovery. However, Q1 2026 saw a sharp seasonal and geopolitical dip, with revenues down 34% quarter-on-quarter to $251M and average hotel occupancy sliding from 53% to 38%. Beneath the headline numbers, the industry suffers from structural digital, financial and logistical weaknesses, many of which a well-built private platform can directly solve.",
@@ -53,28 +53,41 @@ export const projects = [
     steps: [
       {
         title: "Store the application data",
-        body: "I used MongoDB Atlas to store the tourism app's data.",
+        body: "Designed MongoDB and Mongoose data structures for destinations, tours, users and application records.",
       },
       {
         title: "Build the API backend",
-        body: "I built the API with Node.js and Express, connecting it to MongoDB Atlas to serve the application data.",
+        body: "Built a Node.js/Express REST API with validation, centralized error handling, OpenAPI documentation and MongoDB integration.",
       },
       {
-        title: "Build the public client",
-        body: "I built the Next.js client in JavaScript and connected it to the API, presenting destinations, tours and trip-planning information.",
+        title: "Implement authentication and access",
+        body: "Implemented JWT authentication and role-based access control for traveller-facing and administrative capabilities.",
       },
       {
-        title: "Add the admin panel",
-        body: "I built an admin panel alongside the public client to manage the app's data through the API.",
+        title: "Build the public and administrative clients",
+        body: "Created a Next.js public client for discovering destinations and tours alongside an administrative interface for managing application data.",
       },
       {
-        title: "Deploy the client",
-        body: "I deployed the Next.js client on Vercel, making it publicly available.",
+        title: "Prepare deployment and operations",
+        body: "Prepared Dockerized deployments and AWS staging infrastructure with CDK, environment configuration and GitHub Actions automation.",
       },
     ],
     outcome:
-      "Visitors can explore destinations and tours and enquire directly with local operators, while administrators can access a dedicated admin panel.",
-    tools: ["Node.js", "MongoDB Atlas", "Express", "Next.js", "JavaScript"],
+      "Visitors can discover destinations and tours while administrators manage application data through a dedicated interface.",
+    tools: [
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "REST APIs",
+      "JWT",
+      "RBAC",
+      "Next.js",
+      "JavaScript",
+      "Docker",
+      "AWS CDK",
+      "GitHub Actions",
+    ],
   },
   {
     slug: "ama-sunday-farmers-market",
