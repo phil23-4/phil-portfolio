@@ -1,0 +1,67 @@
+export const skillGroups = [
+  {
+    name: "Data and statistics",
+    items: [
+      "Statistical modelling",
+      "Hypothesis testing",
+      "Regression",
+      "Experiment design",
+      "Data visualisation",
+    ],
+  },
+  {
+    name: "Programming",
+    items: [
+      "Python",
+      "SQL",
+      "R",
+      "JavaScript / ES2022+",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "Git",
+    ],
+  },
+  {
+    name: "Full-stack development",
+    items: [
+      "REST API design",
+      "MongoDB / Mongoose",
+      "JWT authentication",
+      "Role-based access control",
+      "Geospatial queries",
+      "OpenAPI / Swagger",
+      "Tailwind CSS",
+      "Server-side rendering",
+      "Static generation",
+      "Mapbox GL",
+      "Public and administrative interfaces",
+    ],
+  },
+  {
+    name: "Platform and quality",
+    items: [
+      "Docker / Docker Compose",
+      "AWS ECS / CDK",
+      "GitHub Actions",
+      "Jest / Supertest",
+      "ESLint / Prettier",
+      "Environment and secrets management",
+      "SEO and structured data",
+      "Web accessibility",
+      "Performance optimization",
+      "Technical documentation",
+    ],
+  },
+  {
+    name: "Tools",
+    items: [
+      "pandas",
+      "Jupyter",
+      "Tableau / Power BI",
+      "PostgreSQL",
+      "Excel",
+    ],
+  },
+];

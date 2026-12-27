@@ -1,5 +1,6 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
 function inlineBuildStylesheet() {
   return {
@@ -34,10 +35,11 @@ function inlineBuildStylesheet() {
 }
 
 export default defineConfig({
-  plugins: [react(), inlineBuildStylesheet()],
+  plugins: [react(), tailwindcss(), inlineBuildStylesheet()],
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.js"],
     clearMocks: true,
+    css: false,
   },
 });
