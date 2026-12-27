@@ -32,7 +32,7 @@ export default function MobileMenu({ onClose }) {
           <Link
             to="/"
             onClick={onClose}
-            className="font-amsterdam border-b border-border py-3.5 text-base text-foreground transition-colors hover:text-highlight"
+            className="border-b border-border py-3.5 text-base text-foreground transition-colors hover:text-highlight"
           >
             Home
           </Link>
