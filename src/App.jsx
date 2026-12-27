@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import Header from "./components/nav/header";
 import Hero from "./components/hero";
 import About from "./components/about";
@@ -6,7 +7,6 @@ import Experience from "./components/experience";
 import Education from "./components/education";
 import Skills from "./components/skills";
 import Contact from "./components/contact";
-import ProjectPage from "./components/project-page";
 import Footer from "./components/nav/footer";
 import DeferredAnalytics from "./components/deferred-analytics";
 import { RouterProvider } from "./router";
@@ -19,6 +19,8 @@ import {
   getProjectSchema,
 } from "./data/route-meta";
 import { useDocumentMeta } from "./hooks/use-document-meta";
+
+const ProjectPage = lazy(() => import("./components/project-page"));
 
 function HomePage() {
   return (
@@ -86,7 +88,9 @@ function Routes() {
       <>
         <Header variant="project" />
         <main id="main-content">
-          <ProjectPage project={project} />
+          <Suspense fallback={null}>
+            <ProjectPage project={project} />
+          </Suspense>
         </main>
         <Footer />
       </>

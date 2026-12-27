@@ -23,9 +23,12 @@ export default function ProjectCard({ project }) {
     sourceLinkLabel,
     tools,
     image,
+    cardImage,
     imageAlt,
     imageWidth,
     imageHeight,
+    cardImageWidth,
+    cardImageHeight,
   } = project;
   const href = `/projects/${slug}`;
   const externalLinks = [
@@ -65,13 +68,13 @@ export default function ProjectCard({ project }) {
 
         <p className="mt-4 leading-7 text-muted-foreground">{summary}</p>
 
-        {image && (
+        {(cardImage || image) && (
           <div className="group/thumb mt-6 overflow-hidden rounded-lg border border-border">
             <img
-              src={image}
+              src={cardImage || image}
               alt={imageAlt}
-              width={imageWidth}
-              height={imageHeight}
+              width={cardImageWidth || imageWidth}
+              height={cardImageHeight || imageHeight}
               loading="lazy"
               decoding="async"
               className="aspect-[2/1] w-full object-cover object-top transition-transform duration-700 group-hover/thumb:scale-[1.02]"
@@ -151,9 +154,12 @@ ProjectCard.propTypes = {
     sourceLink: PropTypes.string,
     sourceLinkLabel: PropTypes.string,
     image: PropTypes.string,
+    cardImage: PropTypes.string,
     imageAlt: PropTypes.string,
     imageWidth: PropTypes.number,
     imageHeight: PropTypes.number,
+    cardImageWidth: PropTypes.number,
+    cardImageHeight: PropTypes.number,
     tools: PropTypes.arrayOf(PropTypes.string).isRequired,
   }).isRequired,
 };

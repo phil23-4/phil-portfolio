@@ -1,0 +1,18 @@
+{
+  "specVersion": "1.0",
+  "host": "www.phillipchapita.com",
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:phillipchapita.com:portfolio",
+      "displayName": "Phillip Francis Chapita Portfolio",
+      "type": "application/ai-catalog+json",
+      "url": "https://www.phillipchapita.com/",
+      "description": "Software development and data science portfolio with selected full-stack, front-end, and data engineering projects.",
+      "representativeQueries": [
+        "find software development projects by Phillip Francis Chapita",
+        "view Phillip Francis Chapita's full-stack and data engineering work"
+      ]
+    }
+  ]
+}
