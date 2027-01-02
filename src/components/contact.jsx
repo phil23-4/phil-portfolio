@@ -79,7 +79,7 @@ export default function Contact() {
             <div>
               <dt className="label">Focus</dt>
               <dd className="mt-2 text-muted-foreground">
-                Software engineering &amp; data science
+                Data analysis &amp; software engineering
               </dd>
             </div>
           </dl>

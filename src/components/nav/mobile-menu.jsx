@@ -4,6 +4,7 @@ import { Dialog, DialogPanel } from "@headlessui/react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { Link } from "../../router";
 import { navLinks } from "../../data/nav";
+import { resumes } from "../../data/resumes";
 
 export default function MobileMenu({ onClose }) {
   return (
@@ -48,15 +49,25 @@ export default function MobileMenu({ onClose }) {
           ))}
         </nav>
 
-        <a
-          className="btn mt-8 w-full"
-          href="/Phillip_F_Chapita_Full_Stack_Developer_Resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => track("Resume Downloaded", { source: "mobile-menu" })}
-        >
-          Download CV
-        </a>
+        <div className="mt-8 flex flex-col gap-3">
+          {resumes.map((resume) => (
+            <a
+              key={resume.id}
+              className="btn w-full"
+              href={resume.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                track("Resume Downloaded", {
+                  source: "mobile-menu",
+                  resume: resume.id,
+                })
+              }
+            >
+              {resume.label}
+            </a>
+          ))}
+        </div>
       </DialogPanel>
     </Dialog>
   );

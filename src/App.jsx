@@ -3,24 +3,31 @@ import Header from "./components/nav/header";
 import Hero from "./components/hero";
 import About from "./components/about";
 import Projects from "./components/projects";
+import Testimonial from "./components/testimonial";
 import Experience from "./components/experience";
 import Education from "./components/education";
 import Skills from "./components/skills";
 import Contact from "./components/contact";
 import Footer from "./components/nav/footer";
 import DeferredAnalytics from "./components/deferred-analytics";
+import WritingPage from "./components/writing-page";
 import { RouterProvider } from "./router";
 import { useRouter } from "./router/context";
 import { getProject } from "./data/projects";
+import { getPost } from "./data/posts";
+import { getTestimonial } from "./data/testimonials";
 import {
   HOME_META,
+  POST_META,
   PROJECT_META,
   SITE_URL,
+  WRITING_META,
   getProjectSchema,
 } from "./data/route-meta";
 import { useDocumentMeta } from "./hooks/use-document-meta";
 
 const ProjectPage = lazy(() => import("./components/project-page"));
+const PostPage = lazy(() => import("./components/post-page"));
 
 function HomePage() {
   return (
@@ -28,6 +35,7 @@ function HomePage() {
       <Hero />
       <About />
       <Projects />
+      <Testimonial />
       <Experience />
       <Education />
       <Skills />
@@ -54,20 +62,41 @@ function Routes() {
   const { path } = useRouter();
 
   const projectMatch = path.match(/^\/projects\/([^/]+)\/?$/);
+  const postMatch = path.match(/^\/writing\/([^/]+)\/?$/);
   const project = projectMatch ? getProject(projectMatch[1]) : null;
-  const meta = path === "/" ? HOME_META : project ? PROJECT_META[project.slug] : null;
-  const schema = project
+  const post = postMatch ? getPost(postMatch[1]) : null;
+
+  const meta =
+    path === "/"
+      ? HOME_META
+      : project
+        ? PROJECT_META[project.slug]
+        : path === "/writing"
+          ? WRITING_META
+          : post
+            ? POST_META[post.slug]
+            : null;
+
+  const pageUrl = project
+    ? `${SITE_URL}/projects/${project.slug}`
+    : post
+      ? `${SITE_URL}/writing/${post.slug}`
+      : `${SITE_URL}${path}`;
+
+  const schema = meta?.schemaType
     ? getProjectSchema(
         meta,
-        `${SITE_URL}/projects/${project.slug}`,
-        new URL(project.image, window.location.origin).href
+        pageUrl,
+        project
+          ? new URL(project.image, window.location.origin).href
+          : `${SITE_URL}/preview.webp`
       )
     : null;
 
   useDocumentMeta({
     title: meta?.title,
     description: meta?.description,
-    url: project ? `${SITE_URL}/projects/${project.slug}` : `${SITE_URL}${path}`,
+    url: pageUrl,
     schema,
   });
 
@@ -89,7 +118,36 @@ function Routes() {
         <Header variant="project" />
         <main id="main-content">
           <Suspense fallback={null}>
-            <ProjectPage project={project} />
+            <ProjectPage
+              project={project}
+              testimonial={getTestimonial(project.slug)}
+            />
+          </Suspense>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  if (path === "/writing") {
+    return (
+      <>
+        <Header variant="home" />
+        <main id="main-content">
+          <WritingPage />
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  if (post) {
+    return (
+      <>
+        <Header variant="home" />
+        <main id="main-content">
+          <Suspense fallback={null}>
+            <PostPage post={post} />
           </Suspense>
         </main>
         <Footer />

@@ -36,11 +36,16 @@ describe("ProjectPage", () => {
       steps: [],
       outcome: "A test outcome.",
       tools: [],
+      testimonial: {
+        name: "A Test Client",
+        context: "Test Project",
+        paragraphs: ["A test recommendation."],
+      },
     };
 
     render(
       <RouterProvider>
-        <ProjectPage project={project} />
+        <ProjectPage project={project} testimonial={project.testimonial} />
       </RouterProvider>
     );
 
@@ -73,5 +78,10 @@ describe("ProjectPage", () => {
     expect(
       screen.getByRole("link", { name: "View source" })
     ).toHaveAttribute("href", "https://github.com/example/test-project");
+    expect(
+      screen.getByRole("heading", { name: "Recommendation" })
+    ).toBeInTheDocument();
+    expect(screen.getByText("A test recommendation.")).toBeInTheDocument();
+    expect(screen.getByText("A Test Client")).toBeInTheDocument();
   });
 });

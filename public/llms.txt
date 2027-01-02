@@ -1,12 +1,18 @@
 # Phillip Francis Chapita
 
-Phillip Francis Chapita is a software developer and data scientist based in Shanghai, China. This portfolio presents selected full-stack, front-end, and data engineering projects.
+Phillip Francis Chapita is a data analyst and software developer based in Shanghai, China. This portfolio presents selected full-stack, front-end, and data engineering projects.
 
 ## Projects
 
 - [ZivaZim](https://www.phillipchapita.com/projects/zivazim): Discover the Beauty of Zimbabwe. A full-stack tourism platform with a Next.js public client, administrative interface, Node.js/Express API, and MongoDB.
 - [Gamblers Hotline Zimbabwe](https://www.phillipchapita.com/projects/gamblers-hotline-zimbabwe): A working React and TypeScript prototype created for Cedric Ndoro.
 - [Financial Pipeline Extractor](https://www.phillipchapita.com/projects/financial-pipeline): A Python pipeline for extracting and persisting financial filing data in SurrealDB.
+
+## Writing
+
+- [What auditing my own projects with Lighthouse actually surfaced](https://www.phillipchapita.com/writing/what-a-lighthouse-audit-surfaced): The published Lighthouse scores behind the case studies, and what they changed.
+- [Normalize before you validate](https://www.phillipchapita.com/writing/normalize-before-you-validate): Why the financial pipeline reshapes every source into one schema before Pydantic sees it.
+- [Safety is a product requirement, not polish](https://www.phillipchapita.com/writing/safety-is-a-product-requirement): Designing anonymity, accessibility and an emergency exit first for a gambling support platform.
 
 ## Profile
 
