@@ -2,20 +2,23 @@
  * Post-build prerender step.
  *
  * `vite build` produces a single dist/index.html shell. This script copies that
- * shell into a folder per project route with route-specific <head> metadata
- * written in, so link unfurlers (Twitter, LinkedIn, Slack, iMessage) and
- * crawlers that do not execute JavaScript still see the right title,
- * description and preview image. The SPA rewrite in vercel.json continues to
- * handle client-side navigation between these routes.
+ * shell into a folder per route with route-specific <head> metadata written in,
+ * so link unfurlers (Twitter, LinkedIn, Slack, iMessage) and crawlers that do
+ * not execute JavaScript still see the right title, description and preview
+ * image. It also emits an RSS feed for the writing section. The SPA rewrite in
+ * vercel.json continues to handle client-side navigation between these routes.
  *
  * Run automatically by `npm run build`; development uses the live dev server.
  */
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { posts } from "../src/data/posts.js";
 import {
+  POST_META,
   PROJECT_META,
   SITE_URL,
+  WRITING_META,
   getProjectSchema,
 } from "../src/data/route-meta.js";
 
@@ -42,13 +45,8 @@ function assetUrl(files, name) {
   return match ? `${SITE_URL}/assets/${match}` : `${SITE_URL}/preview.webp`;
 }
 
-const template = await readFile(join(dist, "index.html"), "utf8");
-const assets = await readdir(join(dist, "assets"));
-
-for (const [slug, meta] of Object.entries(PROJECT_META)) {
-  const url = `${SITE_URL}/projects/${slug}`;
-  const image = assetUrl(assets, meta.image);
-
+/** Fills the shared index.html shell with one route's metadata. */
+function renderPage(template, meta, url, image) {
   let html = template.replace(
     /<title>[\s\S]*?<\/title>/,
     `<title>${meta.title}</title>`
@@ -77,14 +75,82 @@ for (const [slug, meta] of Object.entries(PROJECT_META)) {
   html = setAttribute(html, '<meta name="twitter:description"', "content", meta.description);
   html = setAttribute(html, '<meta name="twitter:image"', "content", image);
   html = setAttribute(html, '<link rel="canonical"', "href", url);
-  const schema = getProjectSchema(meta, url, image);
-  html = html.replace(
-    "</head>",
-    `<script id="route-schema" type="application/ld+json">${JSON.stringify(schema)}</script>\n</head>`
-  );
 
-  const target = join(dist, "projects", slug);
+  if (meta.schemaType) {
+    const schema = getProjectSchema(meta, url, image);
+    html = html.replace(
+      "</head>",
+      `<script id="route-schema" type="application/ld+json">${JSON.stringify(schema)}</script>\n</head>`
+    );
+  }
+
+  return html;
+}
+
+async function writePage(parts, html) {
+  const target = join(dist, ...parts);
   await mkdir(target, { recursive: true });
   await writeFile(join(target, "index.html"), html);
-  console.log(`prerender: wrote projects/${slug}/index.html`);
+  console.log(`prerender: wrote ${parts.join("/")}/index.html`);
 }
+
+function escapeXml(value) {
+  const entities = { "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" };
+  return value.replace(/[<>&'"]/g, (char) => entities[char]);
+}
+
+/** RSS 2.0 feed listing every writing post, newest first. */
+function renderFeed() {
+  const items = posts
+    .map((post) => {
+      const url = `${SITE_URL}/writing/${post.slug}`;
+      const pubDate = new Date(`${post.date}T00:00:00Z`).toUTCString();
+
+      return [
+        "    <item>",
+        `      <title>${escapeXml(post.title)}</title>`,
+        `      <link>${url}</link>`,
+        `      <guid isPermaLink="true">${url}</guid>`,
+        `      <description>${escapeXml(post.description)}</description>`,
+        `      <pubDate>${pubDate}</pubDate>`,
+        "    </item>",
+      ].join("\n");
+    })
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Phillip Francis Chapita — Writing</title>
+    <link>${SITE_URL}/writing</link>
+    <description>${escapeXml(WRITING_META.description)}</description>
+    <language>en</language>
+    <atom:link href="${SITE_URL}/writing/feed.xml" rel="self" type="application/rss+xml" />
+${items}
+  </channel>
+</rss>
+`;
+}
+
+const template = await readFile(join(dist, "index.html"), "utf8");
+const assets = await readdir(join(dist, "assets"));
+
+for (const [slug, meta] of Object.entries(PROJECT_META)) {
+  const url = `${SITE_URL}/projects/${slug}`;
+  const html = renderPage(template, meta, url, assetUrl(assets, meta.image));
+  await writePage(["projects", slug], html);
+}
+
+await writePage(
+  ["writing"],
+  renderPage(template, WRITING_META, `${SITE_URL}/writing`, assetUrl(assets, WRITING_META.image))
+);
+
+for (const [slug, meta] of Object.entries(POST_META)) {
+  const url = `${SITE_URL}/writing/${slug}`;
+  const html = renderPage(template, meta, url, assetUrl(assets, meta.image));
+  await writePage(["writing", slug], html);
+}
+
+await writeFile(join(dist, "writing", "feed.xml"), renderFeed());
+console.log("prerender: wrote writing/feed.xml");

@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { track } from "@vercel/analytics";
 import { Link } from "../router";
 import { getProjectNavigation } from "../data/projects";
+import CodeSample from "./code-sample";
 
 function BrowserFrame({ image, imageAlt, imageWidth, imageHeight }) {
   return (
@@ -55,6 +56,8 @@ export default function ProjectPage({ project }) {
     challenges,
     lessons,
     metrics,
+    metricsCaption,
+    codeSamples,
     stats,
     comparison,
     problem,
@@ -317,16 +320,21 @@ export default function ProjectPage({ project }) {
           )}
 
           {metrics?.length > 0 && (
-            <dl className="mt-20 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
-              {metrics.map((metric) => (
-                <div key={metric.label} className="bg-card px-6 py-8">
-                  <dt className="text-sm text-muted-foreground">{metric.label}</dt>
-                  <dd className="display mt-2 text-4xl text-foreground">
-                    {metric.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <>
+              <dl className="mt-20 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
+                {metrics.map((metric) => (
+                  <div key={metric.label} className="bg-card px-6 py-8">
+                    <dt className="text-sm text-muted-foreground">{metric.label}</dt>
+                    <dd className="display mt-2 text-4xl text-foreground">
+                      {metric.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              {metricsCaption && (
+                <p className="mt-4 text-sm text-faint">{metricsCaption}</p>
+              )}
+            </>
           )}
 
           {keyDecisions?.length > 0 && (
@@ -342,6 +350,20 @@ export default function ProjectPage({ project }) {
               ))}
             </ul>
           )}
+        </section>
+      )}
+
+      {codeSamples?.length > 0 && (
+        <section aria-labelledby="code-title" className="mt-20 sm:mt-28">
+          <hr className="rule" />
+          <h2 id="code-title" className="label mt-16">
+            Code
+          </h2>
+          <div className="mt-10 flex flex-col gap-6">
+            {codeSamples.map((sample) => (
+              <CodeSample key={sample.title} {...sample} />
+            ))}
+          </div>
         </section>
       )}
 
@@ -475,6 +497,15 @@ ProjectPage.propTypes = {
       PropTypes.shape({
         value: PropTypes.string.isRequired,
         label: PropTypes.string.isRequired,
+      })
+    ),
+    metricsCaption: PropTypes.string,
+    codeSamples: PropTypes.arrayOf(
+      PropTypes.shape({
+        title: PropTypes.string.isRequired,
+        file: PropTypes.string,
+        language: PropTypes.string,
+        code: PropTypes.string.isRequired,
       })
     ),
     stats: PropTypes.arrayOf(

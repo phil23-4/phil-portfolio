@@ -1,8 +1,7 @@
 import { track } from "@vercel/analytics";
 import { experience } from "../data/experience";
+import { resumes } from "../data/resumes";
 import Reveal from "./reveal";
-
-const resumeHref = "/Phillip_F_Chapita_Full_Stack_Developer_Resume.pdf";
 
 export default function Experience() {
   return (
@@ -72,15 +71,25 @@ export default function Experience() {
         ))}
       </div>
 
-      <a
-        className="btn-outline mt-4"
-        href={resumeHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => track("Resume Downloaded", { source: "experience" })}
-      >
-        View full resume
-      </a>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        {resumes.map((resume) => (
+          <a
+            key={resume.id}
+            className="btn-outline"
+            href={resume.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              track("Resume Downloaded", {
+                source: "experience",
+                resume: resume.id,
+              })
+            }
+          >
+            {resume.label}
+          </a>
+        ))}
+      </div>
     </Reveal>
   );
 }

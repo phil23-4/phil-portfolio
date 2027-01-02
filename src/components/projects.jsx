@@ -1,4 +1,5 @@
 import { projects } from "../data/projects";
+import LighthouseChart from "./lighthouse-chart";
 import ProjectCard from "./project-card";
 import Reveal from "./reveal";
 
@@ -20,6 +21,8 @@ export default function Projects() {
           <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
+
+      <LighthouseChart />
     </Reveal>
   );
 }

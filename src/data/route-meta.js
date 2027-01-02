@@ -4,15 +4,19 @@
  * (see scripts/prerender.mjs), so the two can never drift apart.
  *
  * Keep this module free of imports of bundled assets: scripts/prerender.mjs
- * runs in plain Node and cannot resolve .webp/.css imports.
+ * runs in plain Node and cannot resolve .webp/.css imports. The posts import
+ * below is safe because src/data/posts.js only pulls in plain data, but it must
+ * keep the .js extension for Node's ESM resolver.
  */
+
+import { posts } from "./posts.js";
 
 export const SITE_URL = "https://www.phillipchapita.com";
 
 export const HOME_META = {
-  title: "Phillip Francis Chapita | Software Developer & Data Scientist",
+  title: "Phillip Francis Chapita | Data Analyst & Software Developer",
   description:
-    "Phillip Francis Chapita is an experienced software developer and data analyst adept at complex data analysis, manipulation, and visualization.",
+    "Phillip Francis Chapita is an experienced data analyst and software developer adept at complex data analysis, manipulation, and visualization.",
 };
 
 export const PROJECT_META = {
@@ -47,14 +51,39 @@ export const PROJECT_META = {
     title: "Financial Pipeline Extractor — Data Engineering Case Study | Phillip Francis Chapita",
     description:
       "A Python financial-document ingestion pipeline for PDF and HTML/XBRL filings, with metadata extraction, Pydantic validation and SurrealDB graph persistence.",
-    image: "preview",
-    imageWidth: "1200",
-    imageHeight: "630",
+    image: "financial-pipeline",
+    imageWidth: "1351",
+    imageHeight: "686",
     schemaType: "SoftwareSourceCode",
     codeRepository: "https://github.com/phil23-4/financial-pipeline",
     programmingLanguage: "Python",
   },
 };
+
+export const WRITING_META = {
+  title: "Writing | Phillip Francis Chapita",
+  description:
+    "Notes on data analysis, software engineering and the decisions behind the projects in this portfolio.",
+  image: "preview",
+  imageWidth: "1200",
+  imageHeight: "630",
+};
+
+export const POST_META = Object.fromEntries(
+  posts.map((post) => [
+    post.slug,
+    {
+      name: post.title,
+      title: `${post.title} | Phillip Francis Chapita`,
+      description: post.description,
+      date: post.date,
+      image: "preview",
+      imageWidth: "1200",
+      imageHeight: "630",
+      schemaType: "BlogPosting",
+    },
+  ])
+);
 
 export function getProjectSchema(meta, url, image) {
   const schema = {
@@ -82,6 +111,9 @@ export function getProjectSchema(meta, url, image) {
   }
   if (meta.programmingLanguage) {
     schema.programmingLanguage = meta.programmingLanguage;
+  }
+  if (meta.date) {
+    schema.datePublished = meta.date;
   }
 
   return schema;

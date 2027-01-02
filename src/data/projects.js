@@ -1,7 +1,13 @@
 import gamblershotline from "../assets/images/gambleshotlinezimbabwe.webp";
 import gamblershotlineCard from "../assets/images/gambleshotlinezimbabwe-card.webp";
 import financialPipeline from "../assets/images/financial-pipeline.svg";
+import financialPipelineCard from "../assets/images/financial-pipeline.webp";
 import zivazimLive from "../assets/images/zivazim-live.webp";
+import {
+  LIGHTHOUSE_CAPTION,
+  lighthouseProjectMetrics,
+} from "./lighthouse";
+import { retrySnippet, schemasSnippet } from "./snippets";
 
 export const projects = [
   {
@@ -116,6 +122,8 @@ export const projects = [
     ],
     outcome:
       "Visitors can discover destinations and tours while administrators manage application data through a dedicated interface.",
+    metrics: lighthouseProjectMetrics("zivazim"),
+    metricsCaption: LIGHTHOUSE_CAPTION,
     tools: [
       "Node.js",
       "Express",
@@ -192,7 +200,26 @@ export const projects = [
     problem: {
       intro:
         "People affected by problem gambling need confidential, accessible pathways to crisis support, educational resources and professional help. The project brings those pathways into one responsive web experience.",
-      points: [],
+      points: [
+        {
+          heading: "Stigma keeps people away from help",
+          body: "Someone worried about their gambling often avoids services that ask them to identify themselves, create an account or explain their situation before they can read anything useful. Front-loading friction loses the people who most need the service.",
+          solution:
+            "A public experience with no account creation, no identifying fields and an always-available emergency exit, so a visitor can read, self-assess and find help without leaving a trace or committing to a sign-up.",
+        },
+        {
+          heading: "Support is split across unconnected services",
+          body: "Helplines, self-assessment tools, educational material, peer support and professional directories usually live on separate sites with different vocabularies, so someone in distress has to assemble a plan from several places.",
+          solution:
+            "A single hub that links crisis navigation, self-assessment, recovery content, appointment and self-exclusion workflows and a professional-help directory behind one consistent, plain-language interface.",
+        },
+        {
+          heading: "Crisis moments leave no room for complexity",
+          body: "When someone is in distress, dense navigation, small touch targets and keyboard traps turn a supportive tool into another obstacle. Accessibility is a product requirement here, not polish.",
+          solution:
+            "Keyboard-friendly navigation, responsive layouts, readable type and accessibility-focused pages and controls, with an emergency exit that is reachable from every view.",
+        },
+      ],
     },
     steps: [
       {
@@ -214,6 +241,8 @@ export const projects = [
     ],
     outcome:
       "Delivered a cohesive, responsive working prototype with support pathways, accessible resources and a content-management interface for Cedric Ndoro's planned launch after the relevant approval and funding.",
+    metrics: lighthouseProjectMetrics("gamblers-hotline-zimbabwe"),
+    metricsCaption: LIGHTHOUSE_CAPTION,
     tools: [
       "React",
       "TypeScript",
@@ -238,6 +267,9 @@ export const projects = [
     imageAlt: "Architecture diagram for the Financial Pipeline Extractor",
     imageWidth: 1351,
     imageHeight: 686,
+    cardImage: financialPipelineCard,
+    cardImageWidth: 1351,
+    cardImageHeight: 686,
     featured: false,
     credit: "Personal financial-document ingestion project",
     role: "Python data engineer",
@@ -281,7 +313,26 @@ export const projects = [
     problem: {
       intro:
         "Financial filings arrive in inconsistent PDF and HTML formats, making it difficult to extract reliable text, tables and metadata for downstream analysis.",
-      points: [],
+      points: [
+        {
+          heading: "Filings arrive in incompatible formats",
+          body: "The same filing can arrive as a text-layer PDF, a scanned image PDF, a static HTML table or Inline XBRL. Extraction logic written for one shape silently produces empty or garbled output on another.",
+          solution:
+            "A parser layer that detects the source shape and dispatches to the right extractor, then normalizes every result into one schema so downstream code never branches on the original format.",
+        },
+        {
+          heading: "Scanned filings defeat straightforward extraction",
+          body: "Older filings and some exhibits have no text layer at all, so a normal PDF text extraction returns nothing and the record looks successfully processed while carrying no content.",
+          solution:
+            "An OCR fallback that engages when native extraction comes back empty, so image-only documents still yield text, tables and metadata instead of quietly empty records.",
+        },
+        {
+          heading: "Interrupted batches corrupt the dataset",
+          body: "Long ingestion runs hit rate limits, dropped connections and transient database errors. Without care, a failed mid-batch write leaves half-written records and stale rows that quietly skew later analysis.",
+          solution:
+            "Retry-aware database calls with exponential backoff, connection pooling for repeated writes, and stale-record cleanup so a re-run converges on the same clean state.",
+        },
+      ],
     },
     steps: [
       {
@@ -307,6 +358,13 @@ export const projects = [
     ],
     outcome:
       "A reusable Python package that converts financial filings into validated, structured records and graph relationships for analysis.",
+    metrics: [
+      { value: "2,590", label: "Lines of Python" },
+      { value: "29", label: "Modules" },
+      { value: "5", label: "Test files" },
+    ],
+    metricsCaption: "Counted from the public repository, December 2026.",
+    codeSamples: [schemasSnippet, retrySnippet],
     tools: [
       "Python",
       "Pydantic",

@@ -7,7 +7,11 @@ import { useScrollProgress, useScrollSpy } from "../../hooks/use-scroll";
 
 const MobileMenu = lazy(() => import("./mobile-menu"));
 
-const sectionIds = navLinks.map((link) => link.href.replace("/#", ""));
+// Only in-page section links take part in the scroll spy; page links such as
+// /writing are filtered out.
+const sectionIds = navLinks
+  .filter((link) => link.href.startsWith("/#"))
+  .map((link) => link.href.replace("/#", ""));
 
 export default function Header({ variant = "home" }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
