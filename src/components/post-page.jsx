@@ -41,6 +41,27 @@ function Block({ block }) {
     );
   }
 
+  if (block.type === "figure") {
+    return (
+      <figure className="mt-10">
+        <img
+          src={block.src}
+          alt={block.alt}
+          width={block.width}
+          height={block.height}
+          loading="lazy"
+          decoding="async"
+          className="w-full rounded-lg border border-border bg-background"
+        />
+        {block.caption && (
+          <figcaption className="mt-3 text-sm text-faint">
+            {block.caption}
+          </figcaption>
+        )}
+      </figure>
+    );
+  }
+
   return (
     <p className="mt-6 text-lg leading-8 text-muted-foreground">{block.text}</p>
   );
@@ -52,6 +73,11 @@ Block.propTypes = {
     text: PropTypes.string,
     items: PropTypes.arrayOf(PropTypes.string),
     snippet: PropTypes.object,
+    src: PropTypes.string,
+    alt: PropTypes.string,
+    width: PropTypes.number,
+    height: PropTypes.number,
+    caption: PropTypes.string,
   }).isRequired,
 };
 
