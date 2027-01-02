@@ -7,6 +7,7 @@ import {
   readingMinutes,
 } from "../data/posts";
 import CodeSample from "./code-sample";
+import ShareLinks from "./share-links";
 
 /** Renders one body block. The block set is defined in src/data/posts.js. */
 function Block({ block }) {
@@ -85,6 +86,10 @@ export default function PostPage({ post }) {
         {post.body.map((block, index) => (
           <Block key={index} block={block} />
         ))}
+      </div>
+
+      <div className="mt-16">
+        <ShareLinks slug={post.slug} title={post.title} />
       </div>
 
       <hr className="rule mt-20 sm:mt-28" />
