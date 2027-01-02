@@ -21,6 +21,7 @@ import {
   WRITING_META,
   getProjectSchema,
 } from "../src/data/route-meta.js";
+import { writeSocialCard } from "./og-images.mjs";
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
 
@@ -141,15 +142,31 @@ for (const [slug, meta] of Object.entries(PROJECT_META)) {
   await writePage(["projects", slug], html);
 }
 
+/*
+ * The writing section gets generated title cards: without them every post and
+ * the index share one preview image, so links to different articles unfurl
+ * identically. Projects keep their own screenshots, which are already distinct.
+ */
+const writingImage = `${SITE_URL}${await writeSocialCard({
+  slug: "writing",
+  eyebrow: "Writing",
+  title: WRITING_META.description,
+})}`;
+
 await writePage(
   ["writing"],
-  renderPage(template, WRITING_META, `${SITE_URL}/writing`, assetUrl(assets, WRITING_META.image))
+  renderPage(template, WRITING_META, `${SITE_URL}/writing`, writingImage)
 );
 
-for (const [slug, meta] of Object.entries(POST_META)) {
-  const url = `${SITE_URL}/writing/${slug}`;
-  const html = renderPage(template, meta, url, assetUrl(assets, meta.image));
-  await writePage(["writing", slug], html);
+for (const post of posts) {
+  const meta = POST_META[post.slug];
+  const url = `${SITE_URL}/writing/${post.slug}`;
+  const image = `${SITE_URL}${await writeSocialCard({
+    slug: post.slug,
+    eyebrow: "Writing",
+    title: post.title,
+  })}`;
+  await writePage(["writing", post.slug], renderPage(template, meta, url, image));
 }
 
 await writeFile(join(dist, "writing", "feed.xml"), renderFeed());
