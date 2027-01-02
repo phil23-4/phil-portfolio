@@ -12,6 +12,7 @@
  *   { type: "ul",   items: [] }
  *   { type: "code", snippet: <entry from src/data/snippets.js> }
  *   { type: "figure", src, alt, width, height, caption }
+ *   { type: "file",   href, name, note }
  *
  * The .js extension below is required: scripts/prerender.mjs loads this module
  * from plain Node, whose ESM resolver does not infer extensions.
@@ -42,7 +43,7 @@ export const posts = [
       },
       {
         type: "p",
-        text: "The script is scripts/analysis/retail-trends.py. It downloads the dataset on first run and prints the whole summary as JSON.",
+        text: "The script behind those numbers is scripts/analysis/retail-trends.py. It downloads the dataset on first run, prints the whole summary as JSON, and is available to download at the end of this post.",
       },
       { type: "h2", text: "Clean the data before you count anything" },
       {
@@ -127,7 +128,19 @@ export const posts = [
       },
       {
         type: "p",
-        text: "I have deliberately not repeated the 15% figure here. It came from a private dataset I cannot put you in front of, so it stays a claim. What I can put in front of you is the method and the scripts — the numbers above come from scripts/analysis/retail-trends.py, and the chart from the sibling file beside it — so they are yours to recheck.",
+        text: "I have deliberately not repeated the 15% figure here. It came from a private dataset I cannot put you in front of, so it stays a claim. What I can put in front of you is the method, and both scripts behind these numbers — the analysis and the chart. Run them against the spreadsheet and the totals are yours to disagree with.",
+      },
+      {
+        type: "file",
+        href: "/analysis/retail-trends.py",
+        name: "retail-trends.py",
+        note: "Cleans the data, ranks the catalogue, and back-tests three forecast baselines. Downloads the dataset on first run, or takes a local .xlsx.",
+      },
+      {
+        type: "file",
+        href: "/analysis/monthly-revenue-chart.py",
+        name: "monthly-revenue-chart.py",
+        note: "Renders the chart above from the same numbers. Needs pandas and openpyxl.",
       },
     ],
   },

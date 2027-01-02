@@ -54,4 +54,25 @@ describe("PostPage", () => {
       })
     ).toHaveAttribute("href", "/writing/what-a-lighthouse-audit-surfaced");
   });
+
+  it("offers the analysis scripts for download", () => {
+    const withDownloads = posts.find(
+      (entry) => entry.slug === "rebuilding-a-retail-demand-analysis"
+    );
+
+    render(
+      <RouterProvider>
+        <PostPage post={withDownloads} />
+      </RouterProvider>
+    );
+
+    for (const block of withDownloads.body.filter(
+      (entry) => entry.type === "file"
+    )) {
+      const link = screen.getByRole("link", { name: new RegExp(block.name) });
+
+      expect(link).toHaveAttribute("href", block.href);
+      expect(link).toHaveAttribute("download");
+    }
+  });
 });

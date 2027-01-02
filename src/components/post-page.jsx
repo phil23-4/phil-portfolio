@@ -62,6 +62,24 @@ function Block({ block }) {
     );
   }
 
+  if (block.type === "file") {
+    return (
+      <a
+        href={block.href}
+        download
+        className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg border border-border bg-card px-5 py-4 transition-colors hover:border-faint"
+      >
+        <span aria-hidden="true" className="text-faint">
+          &darr;
+        </span>
+        <span className="font-mono text-sm text-foreground">{block.name}</span>
+        {block.note && (
+          <span className="text-sm text-faint">{block.note}</span>
+        )}
+      </a>
+    );
+  }
+
   return (
     <p className="mt-6 text-lg leading-8 text-muted-foreground">{block.text}</p>
   );
@@ -78,6 +96,9 @@ Block.propTypes = {
     width: PropTypes.number,
     height: PropTypes.number,
     caption: PropTypes.string,
+    href: PropTypes.string,
+    name: PropTypes.string,
+    note: PropTypes.string,
   }).isRequired,
 };
 

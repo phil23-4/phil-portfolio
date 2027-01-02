@@ -5,12 +5,13 @@
  * shell into a folder per route with route-specific <head> metadata written in,
  * so link unfurlers (Twitter, LinkedIn, Slack, iMessage) and crawlers that do
  * not execute JavaScript still see the right title, description and preview
- * image. It also emits an RSS feed for the writing section. The SPA rewrite in
+ * image. It also emits an RSS feed for the writing section and publishes the
+ * analysis scripts the retail post offers for download. The SPA rewrite in
  * vercel.json continues to handle client-side navigation between these routes.
  *
  * Run automatically by `npm run build`; development uses the live dev server.
  */
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { posts } from "../src/data/posts.js";
@@ -24,7 +25,8 @@ import {
 } from "../src/data/route-meta.js";
 import { writeSocialCard } from "./og-images.mjs";
 
-const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const dist = join(root, "dist");
 
 /** Replaces the value of an attribute on the first tag containing `marker`. */
 function setAttribute(html, marker, attribute, value) {
@@ -94,6 +96,23 @@ async function writePage(parts, html) {
   await mkdir(target, { recursive: true });
   await writeFile(join(target, "index.html"), html);
   console.log(`prerender: wrote ${parts.join("/")}/index.html`);
+}
+
+/*
+ * The retail analysis in the writing section promises the reader can re-run it
+ * and links to both scripts. They are copied from scripts/analysis/ — the path
+ * the post quotes — rather than duplicated into public/, so the download can
+ * never drift from the source that produced the published figures.
+ */
+const ANALYSIS_SCRIPTS = ["retail-trends.py", "monthly-revenue-chart.py"];
+
+async function publishAnalysisScripts() {
+  for (const name of ANALYSIS_SCRIPTS) {
+    const target = join(dist, "analysis", name);
+    await mkdir(dirname(target), { recursive: true });
+    await copyFile(join(root, "scripts", "analysis", name), target);
+    console.log(`prerender: published analysis/${name}`);
+  }
 }
 
 function escapeXml(value) {
@@ -177,3 +196,5 @@ await writePage(
   ["resume"],
   renderPage(template, RESUME_META, `${SITE_URL}/resume`, assetUrl(assets, RESUME_META.image))
 );
+
+await publishAnalysisScripts();
