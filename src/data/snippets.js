@@ -67,3 +67,31 @@ export const retrySnippet = {
         return wrapper
     return decorator`,
 };
+
+/*
+ * Not from the pipeline. This is the OpenUI Lang program from the 2027-01-02
+ * spike, kept verbatim so the writing section can show the input beside the
+ * parser's reply.
+ */
+export const openuiSnippet = {
+  title: "A valid-looking program, and what the runtime said back",
+  file: "written against browser-bundle 0.2 (react-lang 1.0, react-ui 0.18)",
+  language: "text",
+  code: `root = Card([heading, tbl, chart, note])
+heading = TextContent("Lighthouse audits", "large-heavy")
+tbl = Table(cols, rows)
+cols = [Col("Project", "string"), Col("Performance", "number")]
+rows = [["ZivaZim", 92], ["Gamblers Hotline Zimbabwe", 92]]
+chart = BarChart(labels, [perf, a11y, seo], "grouped")
+note = Callout("warning", "Accessibility is the weak number", "...")
+
+# What the parser returned:
+# 1. With the root the published system prompt requires:
+#    unknown-component  Unknown component "Stack" — not found in catalog
+#                       or builtins.
+# 2. With the documented Table signature:
+#    excess-args        Table takes 1 arg(s), got 2 (1 excess dropped).
+#                       The table still rendered — with the column types,
+#                       "string" and "number", where the data belonged.`,
+};
+

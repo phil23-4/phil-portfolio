@@ -10,6 +10,7 @@ Phillip Francis Chapita is a data analyst and software developer based in Shangh
 
 ## Writing
 
+- [What a generative UI would have cost this site](https://www.phillipchapita.com/writing/what-a-generative-ui-would-have-cost): Measured byte counts, latency and a runtime/prompt version mismatch that ruled a generative UI out of this site.
 - [What auditing my own projects with Lighthouse actually surfaced](https://www.phillipchapita.com/writing/what-a-lighthouse-audit-surfaced): The published Lighthouse scores behind the case studies, and what they changed.
 - [Normalize before you validate](https://www.phillipchapita.com/writing/normalize-before-you-validate): Why the financial pipeline reshapes every source into one schema before Pydantic sees it.
 - [Safety is a product requirement, not polish](https://www.phillipchapita.com/writing/safety-is-a-product-requirement): Designing anonymity, accessibility and an emergency exit first for a gambling support platform.
