@@ -3,6 +3,7 @@ import Header from "./components/nav/header";
 import Hero from "./components/hero";
 import About from "./components/about";
 import Projects from "./components/projects";
+import Testimonial from "./components/testimonial";
 import Experience from "./components/experience";
 import Education from "./components/education";
 import Skills from "./components/skills";
@@ -14,6 +15,7 @@ import { RouterProvider } from "./router";
 import { useRouter } from "./router/context";
 import { getProject } from "./data/projects";
 import { getPost } from "./data/posts";
+import { getTestimonial } from "./data/testimonials";
 import {
   HOME_META,
   POST_META,
@@ -33,6 +35,7 @@ function HomePage() {
       <Hero />
       <About />
       <Projects />
+      <Testimonial />
       <Experience />
       <Education />
       <Skills />
@@ -115,7 +118,10 @@ function Routes() {
         <Header variant="project" />
         <main id="main-content">
           <Suspense fallback={null}>
-            <ProjectPage project={project} />
+            <ProjectPage
+              project={project}
+              testimonial={getTestimonial(project.slug)}
+            />
           </Suspense>
         </main>
         <Footer />

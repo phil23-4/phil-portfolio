@@ -3,6 +3,7 @@ import { track } from "@vercel/analytics";
 import { Link } from "../router";
 import { getProjectNavigation } from "../data/projects";
 import CodeSample from "./code-sample";
+import TestimonialQuote from "./testimonial-quote";
 
 function BrowserFrame({ image, imageAlt, imageWidth, imageHeight }) {
   return (
@@ -33,7 +34,7 @@ BrowserFrame.propTypes = {
   imageHeight: PropTypes.number.isRequired,
 };
 
-export default function ProjectPage({ project }) {
+export default function ProjectPage({ project, testimonial }) {
   const {
     slug,
     title,
@@ -405,6 +406,22 @@ export default function ProjectPage({ project }) {
         </section>
       )}
 
+      {testimonial && (
+        <section aria-labelledby="testimonial-title" className="mt-20 sm:mt-28">
+          <hr className="rule" />
+          <h2 id="testimonial-title" className="label mt-16">
+            Recommendation
+          </h2>
+          <div className="mt-10">
+            <TestimonialQuote
+              name={testimonial.name}
+              context={testimonial.context}
+              paragraphs={testimonial.paragraphs}
+            />
+          </div>
+        </section>
+      )}
+
       {tools.length > 0 && (
         <section aria-labelledby="tools-title" className="mt-20 sm:mt-28">
           <hr className="rule" />
@@ -543,4 +560,9 @@ ProjectPage.propTypes = {
     outcome: PropTypes.string,
     tools: PropTypes.arrayOf(PropTypes.string),
   }).isRequired,
+  testimonial: PropTypes.shape({
+    name: PropTypes.string.isRequired,
+    context: PropTypes.string.isRequired,
+    paragraphs: PropTypes.arrayOf(PropTypes.string).isRequired,
+  }),
 };
