@@ -17,6 +17,7 @@ import { posts } from "../src/data/posts.js";
 import {
   POST_META,
   PROJECT_META,
+  RESUME_META,
   SITE_URL,
   WRITING_META,
   getProjectSchema,
@@ -171,3 +172,8 @@ for (const post of posts) {
 
 await writeFile(join(dist, "writing", "feed.xml"), renderFeed());
 console.log("prerender: wrote writing/feed.xml");
+
+await writePage(
+  ["resume"],
+  renderPage(template, RESUME_META, `${SITE_URL}/resume`, assetUrl(assets, RESUME_META.image))
+);

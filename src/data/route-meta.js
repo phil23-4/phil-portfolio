@@ -69,6 +69,15 @@ export const WRITING_META = {
   imageHeight: "630",
 };
 
+export const RESUME_META = {
+  title: "Résumé | Phillip Francis Chapita",
+  description:
+    "The résumé of Phillip Francis Chapita, a data analyst and software developer based in Shanghai: experience, education and skills, with downloadable PDF versions.",
+  image: "preview",
+  imageWidth: "1200",
+  imageHeight: "630",
+};
+
 export const POST_META = Object.fromEntries(
   posts.map((post) => [
     post.slug,
