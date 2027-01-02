@@ -4,6 +4,9 @@
  *
  * These are the raw scores from the audits that were actually run; nothing here is
  * estimated. Update the numbers (and LIGHTHOUSE_CAPTION) together after a new run.
+ *
+ * `url` records the deployment each audit was run against. It is not always the
+ * same host as the case study's liveLink, so do not assume the two match.
  */
 export const LIGHTHOUSE_CAPTION =
   "Lighthouse 12, mobile emulation, on the live deployment, January 2027.";
@@ -26,10 +29,10 @@ export const lighthouseAudits = [
   {
     slug: "gamblers-hotline-zimbabwe",
     name: "Gamblers Hotline Zimbabwe",
-    url: "https://www.gamblershotlinezimbabwe.co.zw/",
-    performance: 87,
+    url: "https://gamblershotlinezw.vercel.app/",
+    performance: 92,
     accessibility: 79,
-    seo: 83,
+    seo: 91,
   },
 ];
 
