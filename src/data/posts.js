@@ -15,9 +15,85 @@
  * The .js extension below is required: scripts/prerender.mjs loads this module
  * from plain Node, whose ESM resolver does not infer extensions.
  */
-import { retrySnippet, schemasSnippet } from "./snippets.js";
+import { openuiSnippet, retrySnippet, schemasSnippet } from "./snippets.js";
 
 export const posts = [
+  {
+    slug: "what-a-generative-ui-would-have-cost",
+    title: "What a generative UI would have cost this site",
+    description:
+      "I measured OpenUI against this portfolio instead of guessing: a spike, the real byte counts, and a version mismatch that turned a documented example into wrong output.",
+    date: "2027-01-02",
+    tags: ["Performance", "Generative UI", "Decisions"],
+    body: [
+      {
+        type: "p",
+        text: "I keep a list of things that might make this site more useful than a PDF. Near the top was a generative UI: let a visitor ask about the work and get a rendered answer back — the audit numbers as a table, the pipeline stages as a chart — instead of another paragraph of prose.",
+      },
+      {
+        type: "p",
+        text: "OpenUI is the most serious implementation of that idea I have found. It is MIT licensed, it has around 29,500 stars on GitHub, it defines a compact streaming language for model-generated UI, and it ships React, Vue, Svelte, Angular, SwiftUI and Jetpack Compose runtimes. Its React package wanted React 19 or newer; this site runs 19.3. On paper it was the one to try.",
+      },
+      {
+        type: "p",
+        text: "So I spent an afternoon measuring rather than guessing. Here is the bill.",
+      },
+      { type: "h2", text: "The runtime is ten times the application" },
+      {
+        type: "ul",
+        items: [
+          "3,235,484 bytes raw, 901,363 bytes gzipped, for the prebuilt browser bundle's JavaScript",
+          "396,606 bytes raw, 38,795 bytes gzipped, for its stylesheet",
+          "roughly 940 KB gzipped in two files, before a single token of model output arrives",
+        ],
+      },
+      {
+        type: "p",
+        text: "For comparison, this entire portfolio — the router, every component, three case studies, the writing section you are reading — is 286.63 kB raw and 91.82 kB gzipped. The generative UI layer would have been about ten times the application it was meant to enhance. The React UI package unpacks to 17.8 MB and pulls in lodash-es, d3-scale, d3-shape, d3-selection, date-fns, lucide-react, remark-gfm and remark-math along with it.",
+      },
+      {
+        type: "p",
+        text: "That is survivable if the runtime lives on its own lazy-loaded route, which is what I would have done — the marketing pages would never download it. But 940 KB is still a real thing to ask of a visitor in exchange for one interactive panel.",
+      },
+      { type: "h2", text: "The bigger problem was that the versions disagreed" },
+      {
+        type: "p",
+        text: "Then I actually rendered a program, and this is where the afternoon got interesting. The browser bundle pins react-lang 1.0 and react-ui 0.18. The published system prompt — the instructions you are meant to hand your model so that it writes valid code — is generated from lang-core 1.x, currently 1.4.3. Two things fell out of that gap.",
+      },
+      {
+        type: "p",
+        text: "First, the prompt is explicit that every program must open with root = Stack(...). The pinned component catalog has no Stack. The first program I wrote, rooted exactly the way that prompt requires, came back unknown-component. For a portfolio, that is not an inconvenience — that is the model writing code your renderer refuses to draw.",
+      },
+      {
+        type: "p",
+        text: "Second, and worse: Table(cols, rows) is what the published prompt specifies, and the older runtime takes one argument. It does not fail. It renders. I got a table with the column types — the literal words \"string\" and \"number\" — sitting where the data belonged, no visible error, and a quiet message in the console about an excess argument. Silent wrong output is the failure mode you cannot ship, because the visitor has no way to know the table is wrong.",
+      },
+      { type: "code", snippet: openuiSnippet },
+      { type: "h2", text: "And the answer is slow" },
+      {
+        type: "p",
+        text: "Their own published benchmarks, which I would rather quote than my own single run, put time to first token between 769 and 1,851 milliseconds and total duration between 3.3 and 16.9 seconds for a dashboard-shaped answer. Those are reasonable numbers for generated UI. They are also hundreds of times slower than a static page, which answers in the time it takes to paint. Trading instant for sixteen seconds needs a much stronger argument than novelty.",
+      },
+      { type: "h2", text: "What would change my mind" },
+      {
+        type: "ul",
+        items: [
+          "a component library built from this site's own primitives rather than the bundled design system, so the output belongs on the page it appears in instead of arriving in a second visual language",
+          "React runtime versions pinned to the same generation as the system prompt actually being sent",
+          "a route of its own, lazy-loaded, so nothing on the static pages pays for it",
+          "a rate-limited serverless function, because a public endpoint that spends money is an endpoint somebody will eventually find",
+        ],
+      },
+      {
+        type: "p",
+        text: "That list is a project, not an enhancement. And the honest version of the trade is this: the strongest thing this site has is that it is fast, static and precise. A generative UI puts a model between the reader and the content. I would want to be confident it made the content better rather than merely more impressive.",
+      },
+      {
+        type: "p",
+        text: "So it stays on the list rather than on the site. If you have shipped one and the latency turned out not to matter, I would genuinely like to hear why.",
+      },
+    ],
+  },
   {
     slug: "what-a-lighthouse-audit-surfaced",
     title:
