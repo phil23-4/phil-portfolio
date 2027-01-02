@@ -1,21 +1,21 @@
 import gamblershotline from "../assets/images/gambleshotlinezimbabwe.webp";
 import gamblershotlineCard from "../assets/images/gambleshotlinezimbabwe-card.webp";
 import financialPipeline from "../assets/images/financial-pipeline.svg";
-import vision from "../assets/images/visitzim-live.webp";
+import zivazimLive from "../assets/images/zivazim-live.webp";
 
 export const projects = [
   {
-    slug: "visit-zimbabwe",
-    title: "Visit Zimbabwe",
+    slug: "zivazim",
+    title: "ZivaZim",
     category: "Full-stack",
     summary:
       "A full-stack Zimbabwe tourism platform with a Next.js traveller-facing application, a separate administrative interface and a Node.js/Express REST API backed by MongoDB.",
     liveLink: "https://zim-tourism.vercel.app/",
     liveLinkLabel: "Visit the live site",
-    image: vision,
-    imageAlt: "Preview of the Visit Zimbabwe tourism app",
-    imageWidth: 1351,
-    imageHeight: 686,
+    image: zivazimLive,
+    imageAlt: "Preview of the ZivaZim tourism platform",
+    imageWidth: 1600,
+    imageHeight: 800,
     featured: true,
     credit: "Personal full-stack tourism platform",
     role: "Full-stack developer",

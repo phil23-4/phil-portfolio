@@ -4,7 +4,7 @@ Phillip Francis Chapita is a software developer and data scientist based in Shan
 
 ## Projects
 
-- [Visit Zimbabwe](https://www.phillipchapita.com/projects/visit-zimbabwe): A full-stack tourism platform with a Next.js public client, administrative interface, Node.js/Express API, and MongoDB.
+- [ZivaZim](https://www.phillipchapita.com/projects/zivazim): Discover the Beauty of Zimbabwe. A full-stack tourism platform with a Next.js public client, administrative interface, Node.js/Express API, and MongoDB.
 - [Gamblers Hotline Zimbabwe](https://www.phillipchapita.com/projects/gamblers-hotline-zimbabwe): A working React and TypeScript prototype created for Cedric Ndoro.
 - [Financial Pipeline Extractor](https://www.phillipchapita.com/projects/financial-pipeline): A Python pipeline for extracting and persisting financial filing data in SurrealDB.
 
