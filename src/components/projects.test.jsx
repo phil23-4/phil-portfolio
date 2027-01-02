@@ -14,7 +14,7 @@ describe("Projects", () => {
     expect(screen.getAllByRole("article")).toHaveLength(3);
 
     expect(
-      screen.getByRole("heading", { name: "Visit Zimbabwe" })
+      screen.getByRole("heading", { name: "ZivaZim" })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "Gamblers Hotline Zimbabwe" })
@@ -24,8 +24,8 @@ describe("Projects", () => {
     ).toBeInTheDocument();
 
     expect(
-      screen.getByRole("link", { name: "Visit Zimbabwe" })
-    ).toHaveAttribute("href", "/projects/visit-zimbabwe");
+      screen.getByRole("link", { name: "ZivaZim" })
+    ).toHaveAttribute("href", "/projects/zivazim");
     expect(
       screen.getByRole("link", { name: "Gamblers Hotline Zimbabwe" })
     ).toHaveAttribute("href", "/projects/gamblers-hotline-zimbabwe");

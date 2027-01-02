@@ -16,14 +16,14 @@ export const HOME_META = {
 };
 
 export const PROJECT_META = {
-  "visit-zimbabwe": {
-    name: "Visit Zimbabwe",
-    title: "Visit Zimbabwe — Tourism Platform Case Study | Phillip Francis Chapita",
+  zivazim: {
+    name: "ZivaZim",
+    title: "ZivaZim — Discover the Beauty of Zimbabwe | Phillip Francis Chapita",
     description:
       "A full-stack Zimbabwe tourism platform with a Next.js traveller-facing application, a separate administrative interface and a Node.js/Express REST API backed by MongoDB.",
-    image: "visitzim-live",
-    imageWidth: "1351",
-    imageHeight: "686",
+    image: "zivazim-live",
+    imageWidth: "1600",
+    imageHeight: "800",
     schemaType: "SoftwareApplication",
     applicationUrl: "https://zim-tourism.vercel.app/",
     applicationCategory: "Travel",
