@@ -34,11 +34,11 @@ export const posts = [
       { type: "h2", text: "The results" },
       {
         type: "p",
-        text: "ZivaZim, the full-stack tourism platform, scored 92 for performance, 97 for accessibility and 100 for SEO under mobile emulation. Its largest contentful paint was 2.4 seconds and it recorded no cumulative layout shift at all. Gamblers Hotline Zimbabwe, a React and TypeScript prototype, scored 87, 79 and 83 on the same run, with a total blocking time of only 10 milliseconds.",
+        text: "ZivaZim, the full-stack tourism platform, scored 92 for performance, 97 for accessibility and 100 for SEO under mobile emulation. Its largest contentful paint was 2.4 seconds and it recorded no cumulative layout shift at all. Gamblers Hotline Zimbabwe, a React and TypeScript prototype, scored 92, 79 and 91 under the same conditions, with a total blocking time of only 30 milliseconds.",
       },
       {
         type: "p",
-        text: "Neither set is perfect, and the twenty-point accessibility gap between the two is the interesting part.",
+        text: "Neither set is perfect, and the eighteen-point accessibility gap between the two is the interesting part.",
       },
       { type: "h2", text: "Accessibility is where the last ten percent lives" },
       {
