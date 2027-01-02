@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="Revenue by month from December 2010 to December 2011">
+<rect width="1200" height="560" fill="#fbfaf7"/>
+<g font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<line x1="96" y1="456.0" x2="1160" y2="456.0" stroke="#e6e2da" stroke-width="1"/>
+<text x="80" y="462.0" text-anchor="end" font-size="17" fill="#6a665d">£0</text>
+<line x1="96" y1="354.0" x2="1160" y2="354.0" stroke="#e6e2da" stroke-width="1"/>
+<text x="80" y="360.0" text-anchor="end" font-size="17" fill="#6a665d">£400k</text>
+<line x1="96" y1="252.0" x2="1160" y2="252.0" stroke="#e6e2da" stroke-width="1"/>
+<text x="80" y="258.0" text-anchor="end" font-size="17" fill="#6a665d">£800k</text>
+<line x1="96" y1="150.0" x2="1160" y2="150.0" stroke="#e6e2da" stroke-width="1"/>
+<text x="80" y="156.0" text-anchor="end" font-size="17" fill="#6a665d">£1.2M</text>
+<line x1="96" y1="48.0" x2="1160" y2="48.0" stroke="#e6e2da" stroke-width="1"/>
+<text x="80" y="54.0" text-anchor="end" font-size="17" fill="#6a665d">£1.6M</text>
+<rect x="111.6" y="245.9" width="50.7" height="210.1" rx="3" fill="#3d6857"/>
+<text x="136.9" y="492.0" text-anchor="middle" font-size="18" fill="#6a665d">Dec 10</text>
+<rect x="193.4" y="279.7" width="50.7" height="176.3" rx="3" fill="#3d6857"/>
+<text x="218.8" y="492.0" text-anchor="middle" font-size="18" fill="#6a665d">Jan 11</text>
+<rect x="275.2" y="322.5" width="50.7" height="133.5" rx="3" fill="#3d6857"/>
+<text x="300.6" y="492.0" text-anchor="middle" font-size="18" fill="#6a665d">Feb 11</text>
+<rect x="357.1" y="273.0" width="50.7" height="183.0" rx="3" fill="#3d6857"/>
+<text x="382.5" y="492.0" text-anchor="middle" font-size="18" fill="#6a665d">Mar 11</text>
+<rect x="438.9" y="318.9" width="50.7" height="137.1" rx="3" fill="#3d6857"/>
+<text x="464.3" y="492.0" text-anchor="middle" font-size="18" fill="#6a665d">Apr 11</text>
+<rect x="520.8" y="259.5" width="50.7" height="196.5" rx="3" fill="#3d6857"/>
+<text x="546.2" y="492.0" text-anchor="middle" font-size="18" fill="#6a665d">May 11</text>
+<rect x="602.6" y="261.8" width="50.7" height="194.2" rx="3" fill="#3d6857"/>
+<text x="628.0" y="492.0" text-anchor="middle" font-size="18" fill="#6a665d">Jun 11</text>
+<rect x="684.5" y="272.6" width="50.7" height="183.4" rx="3" fill="#3d6857"/>
+<text x="709.8" y="492.0" text-anchor="middle" font-size="18" fill="#6a665d">Jul 11</text>
+<rect x="766.3" y="262.4" width="50.7" height="193.6" rx="3" fill="#3d6857"/>
+<text x="791.7" y="492.0" text-anchor="middle" font-size="18" fill="#6a665d">Aug 11</text>
+<rect x="848.2" y="186.1" width="50.7" height="269.9" rx="3" fill="#3d6857"/>
+<text x="873.5" y="492.0" text-anchor="middle" font-size="18" fill="#6a665d">Sep 11</text>
+<rect x="930.0" y="161.5" width="50.7" height="294.5" rx="3" fill="#3d6857"/>
+<text x="955.4" y="492.0" text-anchor="middle" font-size="18" fill="#6a665d">Oct 11</text>
+<rect x="1011.9" y="71.1" width="50.7" height="384.9" rx="3" fill="#3d6857"/>
+<text x="1037.2" y="492.0" text-anchor="middle" font-size="18" fill="#6a665d">Nov 11</text>
+<rect x="1093.7" y="293.1" width="50.7" height="162.9" rx="3" fill="#b7c7bf"/>
+<text x="1119.1" y="492.0" text-anchor="middle" font-size="18" fill="#6a665d">Dec 11</text>
+</g>
+</svg>

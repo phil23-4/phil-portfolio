@@ -11,6 +11,11 @@ node_modules
 dist
 dist-ssr
 *.local
+
+# Analysis datasets stay local; scripts/analysis/ downloads its own copy.
+Online Retail.xlsx
+__pycache__/
+
 .env
 .env.*
 !.env.example

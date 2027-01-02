@@ -11,13 +11,126 @@
  *   { type: "h2",   text }
  *   { type: "ul",   items: [] }
  *   { type: "code", snippet: <entry from src/data/snippets.js> }
+ *   { type: "figure", src, alt, width, height, caption }
  *
  * The .js extension below is required: scripts/prerender.mjs loads this module
  * from plain Node, whose ESM resolver does not infer extensions.
  */
-import { openuiSnippet, retrySnippet, schemasSnippet } from "./snippets.js";
+import {
+  openuiSnippet,
+  retailSnippet,
+  retrySnippet,
+  schemasSnippet,
+} from "./snippets.js";
 
 export const posts = [
+  {
+    slug: "rebuilding-a-retail-demand-analysis",
+    title: "Rebuilding a retail demand analysis on data you can check",
+    description:
+      "The consumer-trends and demand-forecasting work from my résumé, rerun on an open dataset. The script is in the repository, so every figure below can be rechecked.",
+    date: "2027-01-02",
+    tags: ["Python", "pandas", "Retail", "Forecasting"],
+    body: [
+      {
+        type: "p",
+        text: "Two years of my résumé say I analysed historical sales data to find consumer trends, built forecasting models in Python, and improved inventory management by 15%. Those are the kind of lines a reader either takes on trust or skips. So this is the honest version: take the same work, rerun it on a public dataset, and leave the script in the repository so every number below can be checked.",
+      },
+      {
+        type: "p",
+        text: "The dataset is the UCI Machine Learning Repository's Online Retail set: every invoice line from a UK online giftware retailer between 1 December 2010 and 9 December 2011. 541,909 rows, eight columns. It is not the retailer I worked for, but it is the closest public stand-in for the work behind that résumé line, and unlike the original it is one command away from being re-run.",
+      },
+      {
+        type: "p",
+        text: "The script is scripts/analysis/retail-trends.py. It downloads the dataset on first run and prints the whole summary as JSON.",
+      },
+      { type: "h2", text: "Clean the data before you count anything" },
+      {
+        type: "p",
+        text: "The raw file is 541,909 rows. Keeping only genuine sales lines leaves 530,104, which means 11,805 rows were something else. Most of them — 9,288 — are cancellations: invoices whose number starts with C and which carry negative quantities. The rest have a zero or negative price, which is how the retailer records a correction or a free line. None of it is demand, and all of it would inflate a category total.",
+      },
+      {
+        type: "p",
+        text: "One more thing to know before you group by customer: 132,220 of the rows you keep have no customer ID at all, because they are till sales. That is about a quarter of the sales lines with nobody attached to them. Dropping them throws away a quarter of the business; keeping them means every per-customer figure you compute is quietly a figure about the identified customers only. Both are defensible, as long as you decide which one you meant.",
+      },
+      { type: "h2", text: "What the year actually looks like" },
+      {
+        type: "p",
+        text: "£10.67 million of revenue across 19,960 invoices, spread over 3,922 products, 4,338 identified customers and 38 countries. The average order is £534.40 and carries 26.56 lines.",
+      },
+      {
+        type: "figure",
+        src: "/analysis/retail-monthly-revenue.svg",
+        alt: "Bar chart of monthly revenue from December 2010 to December 2011, showing a February trough and a steep September-to-November rise.",
+        width: 1200,
+        height: 560,
+        caption:
+          "Monthly revenue, December 2010 to December 2011. The final bar is nine days of data, not a collapse — the source file ends on 9 December 2011.",
+      },
+      {
+        type: "p",
+        text: "The shape is the finding. February is the trough at £523,631.89. Then the autumn run: £1,058,590.17 in September, £1,154,979.30 in October, £1,509,496.33 in November. By November the retailer is taking nearly three times its February number. The average month across the twelve complete months is £835,658, a figure that describes almost none of them.",
+      },
+      { type: "h2", text: "The 80/20 is real, and it is sharper than that" },
+      {
+        type: "p",
+        text: "Rank the 3,922 products by revenue and the concentration stops being a truism. The top 222 — 5.7% of the catalogue — carry half the revenue. 804 of them, 20.5%, carry 80%. You need 1,787, 45.6%, to reach 95%, which means the other 2,135 products share the last five percent between them.",
+      },
+      { type: "code", snippet: retailSnippet },
+      {
+        type: "p",
+        text: "This is the number that becomes an inventory decision. Nobody can give attention to 3,922 SKUs; almost anyone can give it to eight hundred. Reorder points, service-level targets and demand models earn their keep on the A and B items, and the long tail is better served by a dumb rule: hold little, restock to order, do not let it occupy shelf that the fast movers want.",
+      },
+      {
+        type: "p",
+        text: "The ranking also punishes anyone who skips the description column. The single largest revenue line in the whole file, at £206,248.77, is DOTCOM POSTAGE. The most valuable \"product\" in the catalogue is postage.",
+      },
+      { type: "h2", text: "Saturday does not exist" },
+      {
+        type: "p",
+        text: "Split revenue by weekday and Saturday comes back at exactly zero. Not low — zero, across all 53 weeks. That is not a fact about customers. It is a fact about the retailer: this business does not invoice on Saturdays, so the file contains no Saturday demand to measure. Sunday is real but small, at £813,827.61, and the peaks land on Tuesday and Thursday, at £2,178,632.61 and £2,203,161.24.",
+      },
+      {
+        type: "p",
+        text: "Before fitting a weekday pattern to anything, check whether a zero means nobody wanted to buy or nobody was there to sell. Those two produce identical rows and completely different models.",
+      },
+      { type: "h2", text: "The forecast is where the honest answer lives" },
+      {
+        type: "p",
+        text: "This is the part the résumé calls predictive modelling, and the most useful first step is not a model at all — it is a baseline to beat. I held back the last 28 days of the file, 12 November to 9 December 2011, trained on everything before it, and scored three simple methods on daily revenue by mean absolute percentage error.",
+      },
+      {
+        type: "ul",
+        items: [
+          "naive: repeat yesterday's revenue — 33.2% MAPE",
+          "seasonal naive: repeat the same weekday last week — 25.3% MAPE",
+          "weekday mean: the average of that weekday across the training year — 47.6% MAPE",
+        ],
+      },
+      {
+        type: "p",
+        text: "The seasonal naive wins and the weekday mean loses to both. That is the interesting result, and it is not really about which method is cleverer. The test window sits inside the Christmas run-up, where demand climbs week on week, so a flat \"typical Thursday\" estimate is pitched too low from the start. When there is a trend, recency beats averaging; an annual weekday mean is the wrong tool the moment the trend is larger than the weekday effect.",
+      },
+      {
+        type: "p",
+        text: "Two limits, stated plainly. Twenty-eight days is a short test window, and this is daily revenue rather than per-SKU demand, so the ranking need not hold at the level where it would actually be used. The point of running it is not the 25.3%. It is that any model claiming to forecast has to beat \"same day last week\" to be worth its complexity, and that is a bar a surprising number of models fail.",
+      },
+      { type: "h2", text: "What I would keep from the original job" },
+      {
+        type: "ul",
+        items: [
+          "Clean before you count. 11,805 rows in that file are not sales, and cancellations are not a rounding error.",
+          "Rank by concentration, not by catalogue size. The actionable list is 800 SKUs long, not 3,922.",
+          "Check whether a zero is absent demand or absent trading before you model it. Saturday is the clean example.",
+          "Back-test against a naive baseline every time. If the clever method cannot beat last week, ship the boring one.",
+        ],
+      },
+      {
+        type: "p",
+        text: "I have deliberately not repeated the 15% figure here. It came from a private dataset I cannot put you in front of, so it stays a claim. What I can put in front of you is the method and the scripts — the numbers above come from scripts/analysis/retail-trends.py, and the chart from the sibling file beside it — so they are yours to recheck.",
+      },
+    ],
+  },
   {
     slug: "what-a-generative-ui-would-have-cost",
     title: "What a generative UI would have cost this site",

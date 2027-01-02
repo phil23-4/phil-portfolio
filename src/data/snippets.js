@@ -95,3 +95,29 @@ note = Callout("warning", "Accessibility is the weak number", "...")
 #                       "string" and "number", where the data belonged.`,
 };
 
+/*
+ * From scripts/analysis/retail-trends.py, the public-data retelling of the
+ * résumé's demand analysis. Kept here so the writing section can show the step
+ * that decides which SKUs actually move the revenue number.
+ */
+export const retailSnippet = {
+  title: "The smallest slice of the catalogue that carries 80% of revenue",
+  file: "scripts/analysis/retail-trends.py",
+  language: "python",
+  code: `# Cancellations arrive as 'C'-prefixed invoices with negative quantities and
+# corrections as zero or negative prices. Both distort demand, so both go.
+sales = raw[
+    ~raw["InvoiceNo"].astype(str).str.startswith("C")
+    & (raw["Quantity"] > 0)
+    & (raw["UnitPrice"] > 0)
+]
+
+revenue_by_sku = (
+    sales.groupby("StockCode")["Revenue"].sum().sort_values(ascending=False)
+)
+cumulative_share = revenue_by_sku.cumsum() / revenue_by_sku.sum()
+
+# The smallest number of SKUs that covers 80% of revenue -> 804 of 3,922.
+cover_80 = int((cumulative_share < 0.80).sum()) + 1`,
+};
+
