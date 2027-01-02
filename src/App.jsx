@@ -11,6 +11,7 @@ import Contact from "./components/contact";
 import Footer from "./components/nav/footer";
 import DeferredAnalytics from "./components/deferred-analytics";
 import WritingPage from "./components/writing-page";
+import ResumePage from "./components/resume-page";
 import { RouterProvider } from "./router";
 import { useRouter } from "./router/context";
 import { getProject } from "./data/projects";
@@ -20,6 +21,7 @@ import {
   HOME_META,
   POST_META,
   PROJECT_META,
+  RESUME_META,
   SITE_URL,
   WRITING_META,
   getProjectSchema,
@@ -59,23 +61,30 @@ function NotFoundPage() {
 }
 
 function Routes() {
-  const { path } = useRouter();
+  const { path: rawPath } = useRouter();
+
+  /*
+   * Exact-match routes ("/writing", "/resume") would otherwise 404 when loaded
+   * with a trailing slash. Trim it once here rather than in every comparison.
+   */
+  const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
 
   const projectMatch = path.match(/^\/projects\/([^/]+)\/?$/);
   const postMatch = path.match(/^\/writing\/([^/]+)\/?$/);
   const project = projectMatch ? getProject(projectMatch[1]) : null;
   const post = postMatch ? getPost(postMatch[1]) : null;
 
-  const meta =
-    path === "/"
-      ? HOME_META
-      : project
-        ? PROJECT_META[project.slug]
-        : path === "/writing"
-          ? WRITING_META
-          : post
-            ? POST_META[post.slug]
-            : null;
+  const staticMeta = {
+    "/": HOME_META,
+    "/writing": WRITING_META,
+    "/resume": RESUME_META,
+  };
+
+  const meta = project
+    ? PROJECT_META[project.slug]
+    : post
+      ? POST_META[post.slug]
+      : (staticMeta[path] ?? null);
 
   const pageUrl = project
     ? `${SITE_URL}/projects/${project.slug}`
@@ -149,6 +158,18 @@ function Routes() {
           <Suspense fallback={null}>
             <PostPage post={post} />
           </Suspense>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  if (path === "/resume") {
+    return (
+      <>
+        <Header variant="home" />
+        <main id="main-content">
+          <ResumePage />
         </main>
         <Footer />
       </>

@@ -9,9 +9,17 @@ export default function Footer() {
         <Link to="/" className="display font-amsterdam text-lg leading-none">
           Phillip Chapita
         </Link>
-        <p className="text-xs text-faint">
-          &copy; {currentYear} Phillip Francis Chapita. All rights reserved.
-        </p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Link
+            to="/resume"
+            className="text-xs text-faint transition-colors hover:text-foreground"
+          >
+            Résumé
+          </Link>
+          <p className="text-xs text-faint">
+            &copy; {currentYear} Phillip Francis Chapita. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );

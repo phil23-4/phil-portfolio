@@ -17,6 +17,7 @@ Phillip Francis Chapita is a data analyst and software developer based in Shangh
 
 ## Profile
 
+- [Résumé](https://www.phillipchapita.com/resume): Experience, education and skills, with downloadable PDF versions.
 - [Portfolio homepage](https://www.phillipchapita.com/)
 - [GitHub](https://github.com/phil23-4)
 - [LinkedIn](https://www.linkedin.com/in/phillip-francis-chapita)
